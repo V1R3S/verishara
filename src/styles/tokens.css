@@ -1,0 +1,20 @@
+/* The five inks. Every colour on the site comes from here and from nowhere else.
+   A screen printer has one pot per ink: so do we. */
+:root {
+  --night: #10243A; /* key ink: outlines, text, the night sky */
+  --paper: #F3E7CF; /* the sheet itself */
+  --green: #12A66A; /* proven real */
+  --red:   #E2432A; /* a fake, a slipped layer */
+  --amber: #F4A81D; /* checking, lamplight */
+
+  /* Type. Lalezar speaks Arabic and Latin with one voice. Plex does the reading. */
+  --display: "Lalezar", "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* The slip: how far a fake's ink layers sit apart. One number, used everywhere. */
+  --slip: 0.09em;
+
+  /* How a pressed stamp or a locking plate moves: fast in, hard stop. */
+  --press: cubic-bezier(.6, 0, .9, .5);
+  --lock: cubic-bezier(.2, .9, .25, 1);
+}
