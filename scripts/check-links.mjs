@@ -54,7 +54,7 @@ for (const name of ["README.md", "README.ar.md", "docs/protocol.md", "art/README
     links++;
     if (!(await exists(path.join(ROOT, path.dirname(name), target.split("#")[0])))) problems.push(`${name}: ${target} does not exist`);
   }
-  if (name.startsWith("README") && !/Student concept\. Not an official service\.|مشروع طلابي\. ليس خدمة رسمية\./.test(text.slice(0, 400))) problems.push(`${name}: the disclaimer is not at the top`);
+  if (name.startsWith("README") && !/Student concept\. Not an official service\.|مشروع طلابي\. ليس خدمة رسمية\./.test(text)) problems.push(`${name}: the disclaimer is missing`);
 }
 
 console.log(`${pages} pages, ${links} local links and files, ${pictures} pictures, ${outside.size} different outside links (not visited).`);

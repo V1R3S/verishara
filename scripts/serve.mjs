@@ -1,5 +1,5 @@
-// A tiny local server for /dist.  npm run serve  ->  http://localhost:4173/verishara/
-// It answers under /verishara/ as GitHub Pages will, and under / as well.
+// A tiny local server for /dist.  npm run serve  ->  http://localhost:4173/scam-ishara/
+// It answers under /scam-ishara/ as GitHub Pages will, and under / as well.
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
@@ -11,7 +11,7 @@ const PORT = Number(process.env.PORT ?? 4173);
 const TYPES = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", mjs: "text/javascript; charset=utf-8", json: "application/json", svg: "image/svg+xml", avif: "image/avif", webp: "image/webp", png: "image/png", jpg: "image/jpeg", gif: "image/gif", woff2: "font/woff2", pdf: "application/pdf", txt: "text/plain; charset=utf-8" };
 
 createServer(async (request, response) => {
-  let file = decodeURIComponent(new URL(request.url, "http://x").pathname).replace(/^\/verishara(\/|$)/, "/");
+  let file = decodeURIComponent(new URL(request.url, "http://x").pathname).replace(/^\/scam-ishara(\/|$)/, "/");
   let full = path.join(DIST, file);
   if (!full.startsWith(DIST)) { response.writeHead(403).end(); return; }
   try {
@@ -28,4 +28,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(404, { "Content-Type": "text/plain" }).end("404");
   }
-}).listen(PORT, () => console.log(`http://localhost:${PORT}/verishara/`));
+}).listen(PORT, () => console.log(`http://localhost:${PORT}/scam-ishara/`));

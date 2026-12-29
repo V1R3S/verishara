@@ -4,7 +4,7 @@
 import { chromium } from "playwright-core";
 import { mkdir } from "node:fs/promises";
 
-const BASE = process.env.BASE ?? "http://localhost:4173/verishara/";
+const BASE = process.env.BASE ?? "http://localhost:4173/scam-ishara/";
 const args = process.argv.slice(2);
 const motion = args.includes("--motion");
 const only = args.filter((a) => !a.startsWith("--"));
@@ -14,16 +14,15 @@ const WIDTHS = (process.env.WIDTHS ?? "360,768,1440").split(",").map(Number);
 await mkdir("shots", { recursive: true });
 const browser = await chromium.launch({ channel: "msedge" });
 const problems = [];
-for (const lang of ["en", "ar"]) for (const [name, slug] of Object.entries(PAGES)) {
-  if (only.length && !only.includes(name)) continue;
-  for (const width of WIDTHS) {
+async function shoot(lang, name, slug, width) {
+  {
     const context = await browser.newContext({ viewport: { width, height: width < 500 ? 740 : width < 1000 ? 1024 : 900 }, deviceScaleFactor: 1, reducedMotion: motion ? "no-preference" : "reduce" });
     const page = await context.newPage();
     page.on("console", (m) => { if (m.type() === "error") problems.push(`${lang}/${name}@${width}: ${m.text()}`); });
     page.on("pageerror", (e) => problems.push(`${lang}/${name}@${width}: ${e.message}`));
     page.on("requestfailed", (r) => problems.push(`${lang}/${name}@${width}: failed ${r.url()}`));
     const response = await page.goto(BASE + (lang === "ar" ? "ar/" : "") + slug, { waitUntil: "networkidle" });
-    if (!response || response.status() === 404) { await context.close(); continue; }
+    if (!response || response.status() === 404) { await context.close(); return; }
     // Walk down the page so lazy pictures load, then come back up.
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
@@ -38,5 +37,8 @@ for (const lang of ["en", "ar"]) for (const [name, slug] of Object.entries(PAGES
     await context.close();
   }
 }
+const jobs = ["en", "ar"].flatMap((lang) => Object.entries(PAGES).filter(([name]) => !only.length || only.includes(name))
+  .flatMap(([name, slug]) => WIDTHS.map((width) => () => shoot(lang, name, slug, width))));
+await Promise.all(Array.from({ length: 4 }, async () => { while (jobs.length) await jobs.shift()(); }));
 await browser.close();
 console.log(problems.length ? "PROBLEMS:\n" + problems.join("\n") : "no console errors, no failed requests, no sideways overflow");

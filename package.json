@@ -1,9 +1,9 @@
 {
-  "name": "verishara",
+  "name": "scam-ishara",
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Verishara: a signal on the call screen that shows whether a police call is proven. Student concept.",
+  "description": "Scam-Ishara: a signal on the call screen that shows whether a police call is proven.",
   "license": "MIT",
   "scripts": {
     "build": "node build.mjs",
