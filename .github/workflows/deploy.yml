@@ -1,5 +1,6 @@
 # Tests the protocol, builds the site, and puts it on GitHub Pages.
-# The site is not deployed if a test fails.
+# The site is not deployed if a test fails, and not while the repository is private.
+# After making the repository public: Settings > Pages > Source: GitHub Actions, then run this workflow by hand once.
 name: Test and deploy
 
 on:
@@ -31,12 +32,12 @@ jobs:
       - name: Check every link and picture
         run: node scripts/check-links.mjs
       - uses: actions/upload-pages-artifact@v3
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && !github.event.repository.private
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && !github.event.repository.private
     needs: test
     runs-on: ubuntu-latest
     permissions:
