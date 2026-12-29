@@ -8,6 +8,7 @@ export default {
   dir: "ltr",
   name: "Scam-Ishara",
   slogan: "No signal, no police.",
+  slidesFile: "Scam-Ishara-slides.pdf",
   disclaimer: "Student concept. Not an official service.",
   github: GITHUB,
 
@@ -58,6 +59,7 @@ export default {
     "06-three-stops": "A creek with three scenes from left to right. Left: workers build a small dock under a single green signal lamp. Middle: three boats are being tied together with one big knot under a row of five green lamps. Right: a busy market and a wedding where every person holds a phone that glows green. In front, a boat carries an officer holding a green lantern, a grandmother, a student and a cat. Far left, alone in a leaking rowing boat, the man in the red polka-dot shirt bails out water.",
     "07-morning": "The same town as on the cover, now in the morning, on plain paper. The signal in the sky is dark. Life goes on: a man waters his plants, the barber cuts hair, the baker carries bread, a grandmother waters a flower, a boy skips rope, someone sweeps the steps beside a cat. In the bottom right corner the man in the red polka-dot shirt walks out of the picture, and a cut red wire lies in the lane.",
     "08-long-wire": "One long telephone wire strung on poles across the town. At the left end an officer with a headset sits at a desk. At the right end a grandmother in a flowered scarf answers her telephone. Between them the wire carries birds, a kite, a cat walking along it, washing on pegs, and in the middle a round green signal hanging like a lantern. A boy with a backpack waves from a roof. Below the wire, the man in the red polka-dot shirt sits with his own red wire tied in a knot.",
+    "09-architecture": "Three scenes joined by one thick dark wire. Left: an officer with a headset, in a small building with a wind tower, stamps a paper capsule marked with a green cross-in-a-circle. Middle: in a round tower under a big green signal, an inspector studies the capsule through a magnifying glass beside an open book of keys, and used capsules fall into a furnace below. Right: a grandmother in an amber flowered scarf holds up a phone with the same green signal, next to a black cat. Below them, a man in a red polka-dot shirt, printed with doubled outlines, holds a phone whose thin red wire runs under the tower and ends in frayed threads.",
   },
 
   hub: {
@@ -126,7 +128,8 @@ export default {
     description: "The architecture of Scam-Ishara: one hub and signed messages, and how a proof travels from the police system to your call screen in five steps.",
     h1: "One hub. Signed messages.",
     lede: "Every official call sends a signed message to one hub. Your phone asks the hub one question: is there a message for this call?",
-    plateCaption: "From top to bottom: messages are signed, checked, shown on phones, then destroyed. At the door, a fake one is turned away.",
+    plateCaption: "Left: the police system signs. Middle: the hub checks. Right: your phone turns green. The scammer's wire leads nowhere.",
+    stepsCaption: "From top to bottom: messages are signed, checked, shown on phones, then destroyed. At the door, a fake one is turned away.",
     diagramTitle: "The architecture",
     diagramText: "Approved authorities send the same small message to one hub. The hub checks the signature and tells the phone. A scammer can still make your phone ring, but there is no message behind the call.",
     diagramCaption: "The green wire carries proof. The red wire is a call with no proof.",
@@ -230,7 +233,7 @@ export default {
     styleCaption: "The style sheet I made first: the town, the people, the five colours and the four signals.",
     artTitle: "How it was made",
     art: [
-      "The nine illustrations were made with ChatGPT, from a style sheet and prompts I wrote. The art direction is mine.",
+      "The ten illustrations were made with ChatGPT, from a style sheet and prompts I wrote. The art direction is mine.",
       "The logo, the four signals and the diagrams are hand-written SVG.",
       "The code was written with Claude Code.",
       "There is no police logo, UAE Pass logo, flag, emblem or uniform anywhere.",

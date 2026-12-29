@@ -86,7 +86,7 @@ ${page.body}
     <p>${w.footer.by}<br>${w.disclaimer}</p>
     <p>${w.footer.made}</p>
     <p>${w.footer.colophon}<br>${w.footer.rights}</p>
-    <p class="foot-links"><a href="${href("how")}">${n.how}</a><a href="${href("plan")}">${n.plan}</a><a href="${href("limits")}">${n.limits}</a><a href="${href("about")}">${n.about}</a><a href="${base}Scam-Ishara-slides.pdf">${w.footer.slides}</a><a href="${w.github}">${w.footer.github}</a></p>
+    <p class="foot-links"><a href="${href("how")}">${n.how}</a><a href="${href("plan")}">${n.plan}</a><a href="${href("limits")}">${n.limits}</a><a href="${href("about")}">${n.about}</a><a href="${base}${w.slidesFile}">${w.footer.slides}</a><a href="${w.github}">${w.footer.github}</a></p>
   </div>
 </footer>
 </body>

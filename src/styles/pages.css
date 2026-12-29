@@ -68,7 +68,7 @@
 @media (max-width: 47rem) { .plate.diagram > .hub { display: none; } .hub-tall { display: block !important; } }
 .who-talks .caption { margin-bottom: 0; }
 
-.life h2 { margin-bottom: 1em; }
+.steps-head { margin-bottom: 2.5rem; }
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 2rem 1.8rem; }
 .step { border-top: 4px solid var(--paper); padding-top: 1rem; }
 .step-n { display: block; font: 400 4.4rem/.9 var(--display); color: var(--amber); margin-bottom: .4rem; }

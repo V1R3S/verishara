@@ -7,7 +7,7 @@ The MIT licence of this repository covers the code only. It does **not** cover:
 - the logo and the four signal marks in `logo/` and `signal/`
 - the hub diagram in `diagram/`
 - the screenshots and the film in `screens/`, and the pictures in `readme/`
-- the slides, `Scam-Ishara-slides.pdf`
+- the slides, `Scam-Ishara-slides.pdf` and `Scam-Ishara-slides-ar.pdf`
 - the name "Scam-Ishara" and "سكام إشارة"
 
 You may look at them, link to them, and show them when you write or talk about this project.
@@ -28,7 +28,7 @@ There is no police logo, no UAE Pass logo, no flag, no emblem and no uniform in 
 
 | Folder | What |
 |---|---|
-| `img/` | The nine pictures as AVIF and WebP at several widths, the four stamps cut from picture 04, and one JPEG for link previews |
+| `img/` | The ten pictures as AVIF and WebP at several widths, the four stamps cut from picture 04, and one JPEG for link previews |
 | `manifest.json` | The size of every picture, and a list of any that were missing when the export ran |
 | `signal/` | The signal in its four states: green, red, unlit, amber |
 | `logo/` | The mark alone |

@@ -19,7 +19,7 @@
   <a href="https://v1r3s.github.io/scam-ishara/ar/"><b>الموقع</b></a> &nbsp;·&nbsp;
   <a href="https://v1r3s.github.io/scam-ishara/ar/demo/"><b>التجربة</b></a> &nbsp;·&nbsp;
   <a href="#بنية-النظام"><b>بنية النظام</b></a> &nbsp;·&nbsp;
-  <a href="Scam-Ishara-slides.pdf"><b>الشرائح</b></a> &nbsp;·&nbsp;
+  <a href="Scam-Ishara-slides-ar.pdf"><b>الشرائح</b></a> &nbsp;·&nbsp;
   <a href="docs/protocol.md">البروتوكول</a> &nbsp;·&nbsp;
   <a href="#القيود">القيود</a>
 </p>
@@ -71,6 +71,9 @@
 ## بنية النظام
 
 </div>
+
+<p align="center"><img src="art/img/09-architecture-1672.webp" alt="ثلاثة مشاهد يصل بينها سلك داكن سميك. إلى اليسار ضابط بسماعة رأس في مبنى صغير له برجيل، يختم كبسولة ورقية عليها علامة خضراء. في الوسط برج مستدير فيه إشارة خضراء كبيرة، ومفتش يفحص الكبسولة بعدسة مكبّرة وبجانبه كتاب مفتوح فيه مفاتيح، والكبسولات المستعملة تسقط في فرن. إلى اليمين جدّة بوشاح كهرماني مزهّر ترفع هاتفاً عليه الإشارة الخضراء نفسها، وبجانبها قطة سوداء. وفي الأسفل رجل بقميص أحمر منقّط خطوطه مزدوجة، وسلكه الأحمر الرفيع يمرّ تحت البرج وينتهي مقطوعاً." width="100%"></p>
+<p align="center"><sub>إلى اليسار نظام الشرطة يوقّع، وفي الوسط المركز يفحص، وإلى اليمين الهاتف يضيء بالأخضر. وسلك المحتال لا يصل إلى شيء.</sub></p>
 
 <p align="center"><img src="art/readme/hub.ar.png" alt="بنية النظام. شرطة دبي وأجهزة الشرطة الأخرى والبنوك والوزارات ترسل كلها رسالة موقّعة إلى مركز مكالمات واحد. يفحص المركز التوقيع ثم ينسى المكالمة، ويضيء هاتف المواطن بالأخضر. أما المحتال فيصل إلى الهاتف نفسه عبر سلك أحمر لا يمرّ بالمركز: مكالمة بلا إثبات" width="100%"></p>
 <p align="center"><img src="art/readme/hub.en.png" alt="The architecture: approved authorities send signed messages to one call hub, and the citizen's phone turns green. A scammer's call never passes the hub" width="100%"></p>

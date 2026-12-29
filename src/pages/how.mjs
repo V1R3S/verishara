@@ -10,7 +10,7 @@ export default function how(h) {
       ${headline("h1", t.h1)}
       <p class="lede">${t.lede}</p>
     </div>
-    ${plate("05-exchange", t.plateCaption, { sizes: "(min-width: 900px) 50vw, 94vw", eager: true })}
+    ${plate("09-architecture", t.plateCaption, { sizes: "(min-width: 900px) 50vw, 94vw", eager: true })}
   </div>`);
 
   const diagram = sheet(`
@@ -22,7 +22,10 @@ export default function how(h) {
   <p class="caption">${t.diagramCaption}</p>`, { cls: "who-talks", id: "architecture" });
 
   const steps = sheet(`
-  ${headline("h2", t.stepsTitle)}
+  <div class="split steps-head">
+    <div class="split-words">${headline("h2", t.stepsTitle)}</div>
+    ${plate("05-exchange", t.stepsCaption, { sizes: "(min-width: 900px) 50vw, 94vw" })}
+  </div>
   <ol class="steps">
     ${t.steps.map((s, i) => `
     <li class="step"><span class="step-n" aria-hidden="true">${i + 1}</span><h3>${s.head}</h3><p>${s.text}</p></li>`).join("")}

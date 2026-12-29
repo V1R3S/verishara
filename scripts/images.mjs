@@ -10,7 +10,7 @@ const SOURCE = new URL("../art-source/", import.meta.url);
 const OUT = new URL("../art/img/", import.meta.url);
 
 // Every picture the project knows, in order. A missing one is reported, and the site shows a night block.
-const PICTURES = ["00-style-sheet", "01-cover", "02-two-callers", "03-signal", "04-four-calls", "05-exchange", "06-three-stops", "07-morning", "08-long-wire"];
+const PICTURES = ["00-style-sheet", "01-cover", "02-two-callers", "03-signal", "04-four-calls", "05-exchange", "06-three-stops", "07-morning", "08-long-wire", "09-architecture"];
 const WIDTHS = [480, 800, 1200, 1672];
 const WIDE_WIDTHS = [640, 1086, 1600, 2172]; // the long banner
 
@@ -29,11 +29,12 @@ const missing = [];
 async function save(image, name, widths, fullWidth, fullHeight) {
   const sizes = widths.filter((w) => w <= fullWidth);
   if (!sizes.includes(fullWidth) && fullWidth < widths.at(-1)) sizes.push(fullWidth);
-  for (const width of sizes) {
+  // All sizes at once: Node itself never works on more than four files at a time.
+  await Promise.all(sizes.flatMap((width) => {
     const resized = image.clone().resize({ width });
-    await resized.clone().avif({ quality: 52, effort: 6 }).toFile(fileURLToPath(new URL(`${name}-${width}.avif`, OUT)));
-    await resized.clone().webp({ quality: 76, effort: 5 }).toFile(fileURLToPath(new URL(`${name}-${width}.webp`, OUT)));
-  }
+    return [resized.clone().avif({ quality: 52, effort: 6 }).toFile(fileURLToPath(new URL(`${name}-${width}.avif`, OUT))),
+      resized.clone().webp({ quality: 76, effort: 5 }).toFile(fileURLToPath(new URL(`${name}-${width}.webp`, OUT)))];
+  }));
   manifest[name] = { width: fullWidth, height: fullHeight, widths: sizes };
 }
 

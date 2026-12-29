@@ -41,7 +41,7 @@ export default function about(h) {
   <ul class="link-row">
     <li><a class="button" href="${href("demo")}">${w.nav.demo}</a></li>
     <li><a class="button" href="${w.github}">${t.links.github}</a></li>
-    <li><a class="button" href="${base}Scam-Ishara-slides.pdf">${t.links.slides}</a></li>
+    <li><a class="button" href="${base}${w.slidesFile}">${t.links.slides}</a></li>
     <li><a class="button" href="${w.github}/blob/main/docs/protocol.md">${t.links.protocol}</a></li>
   </ul>`, { cls: "craft" });
 

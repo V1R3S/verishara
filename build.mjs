@@ -132,7 +132,7 @@ for (const dir of ["js", "svg", "protocol", "fonts"]) {
   if (existsSync(at("src", dir))) await cp(at("src", dir), at("dist/assets", dir), { recursive: true });
 }
 await cp(at("art"), at("dist/art"), { recursive: true, filter: (src) => !/\.(md|py)$/.test(src) && !src.includes(`${path.sep}readme${path.sep}`) });
-if (existsSync(at("Scam-Ishara-slides.pdf"))) await cp(at("Scam-Ishara-slides.pdf"), at("dist/Scam-Ishara-slides.pdf"));
+for (const pdf of ["Scam-Ishara-slides.pdf", "Scam-Ishara-slides-ar.pdf"]) if (existsSync(at(pdf))) await cp(at(pdf), at("dist/" + pdf));
 await writeFile(at("dist/.nojekyll"), "");
 await writeFile(at("dist/404.html"), `<!doctype html><meta charset="utf-8"><title>Scam-Ishara</title><meta http-equiv="refresh" content="0; url=./"><a href="./">Scam-Ishara</a>`);
 

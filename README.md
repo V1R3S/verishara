@@ -15,7 +15,7 @@
   <a href="https://v1r3s.github.io/scam-ishara/"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="https://v1r3s.github.io/scam-ishara/demo/"><b>Demo</b></a> &nbsp;·&nbsp;
   <a href="#architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
-  <a href="Scam-Ishara-slides.pdf"><b>Slides</b></a> &nbsp;·&nbsp;
+  <a href="Scam-Ishara-slides.pdf"><b>Slides</b></a> (<a href="Scam-Ishara-slides-ar.pdf">Arabic</a>) &nbsp;·&nbsp;
   <a href="docs/protocol.md">Protocol</a> &nbsp;·&nbsp;
   <a href="#limitations">Limitations</a>
 </p>
@@ -54,6 +54,9 @@ Scam-Ishara never listens to the call. It asks one question: **did the police sy
 <p align="center"><img src="art/readme/states.ar.png" alt="الحالات الأربع. أخضر، مكالمة مُثبتة: العلامة كاملة. أحمر، ليست الشرطة: العلامة مقطوعة إلى نصفين. مطفأة، غير موثّقة: عدسة داكنة وعلامة رفيعة. كهرماني، جارٍ التحقق: العلامة على شكل X. العطل لا يظهر أحمر أبداً" width="100%"></p>
 
 ## Architecture
+
+<p align="center"><img src="art/img/09-architecture-1672.webp" alt="Three scenes joined by one thick dark wire. Left: an officer with a headset, in a small building with a wind tower, stamps a paper capsule marked with a green cross-in-a-circle. Middle: in a round tower under a big green signal, an inspector studies the capsule through a magnifying glass beside an open book of keys, and used capsules fall into a furnace below. Right: a grandmother in an amber flowered scarf holds up a phone with the same green signal, next to a black cat. Below them, a man in a red polka-dot shirt, printed with doubled outlines, holds a phone whose thin red wire runs under the tower and ends in frayed threads." width="100%"></p>
+<p align="center"><sub>The police system signs, the hub checks, and the phone turns green. The scammer's wire leads nowhere.</sub></p>
 
 <p align="center"><img src="art/readme/hub.en.png" alt="The architecture. Dubai Police, other police forces, and banks and ministries each send a signed message to one call hub. The hub checks the signature, then forgets the call, and the citizen's phone turns green: proven real. A scammer reaches the same phone on a separate red wire that never passes the hub: a call with no proof, so the signal stays unlit or turns red" width="100%"></p>
 <p align="center"><img src="art/readme/hub.ar.png" alt="بنية النظام. شرطة دبي وأجهزة الشرطة الأخرى والبنوك والوزارات ترسل كلها رسالة موقّعة إلى مركز مكالمات واحد. يفحص المركز التوقيع ثم ينسى المكالمة، ويضيء هاتف المواطن بالأخضر. أما المحتال فيصل إلى الهاتف نفسه عبر سلك أحمر لا يمرّ بالمركز" width="100%"></p>
