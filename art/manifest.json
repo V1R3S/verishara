@@ -121,76 +121,12 @@
       416
     ]
   },
-  "cut-copy": {
-    "width": 280,
-    "height": 251,
-    "widths": [
-      140,
-      280
-    ]
-  },
-  "cut-grandma": {
-    "width": 300,
-    "height": 300,
-    "widths": [
-      150,
-      300
-    ]
-  },
-  "cut-officer": {
-    "width": 458,
-    "height": 480,
-    "widths": [
-      229,
-      458
-    ]
-  },
-  "cut-citizen": {
-    "width": 660,
-    "height": 480,
-    "widths": [
-      330,
-      660
-    ]
-  },
-  "cut-scammer": {
-    "width": 460,
-    "height": 480,
-    "widths": [
-      230,
-      460
-    ]
-  },
   "cut-cat": {
     "width": 270,
     "height": 165,
     "widths": [
       135,
       270
-    ]
-  },
-  "cut-stop-1": {
-    "width": 500,
-    "height": 470,
-    "widths": [
-      250,
-      500
-    ]
-  },
-  "cut-stop-2": {
-    "width": 520,
-    "height": 470,
-    "widths": [
-      260,
-      520
-    ]
-  },
-  "cut-stop-3": {
-    "width": 652,
-    "height": 470,
-    "widths": [
-      326,
-      652
     ]
   },
   "missing": []
