@@ -32,7 +32,8 @@ export function signalSvg(state, o = {}) {
   // Red: the two halves sit apart. This is the slip, and it never closes.
   const a = state === "red" ? ' style="transform:translate(-2.5px,-4.5px)"' : "";
   const b = state === "red" ? ' style="transform:translate(2.5px,4.5px)"' : "";
-  const turn = state === "amber" ? ' style="transform:rotate(45deg)"' : "";
+  // The turn is written with its own centre, so the mark also sits right in a file that has no stylesheet (the README).
+  const turn = state === "amber" ? ' style="transform:rotate(45deg);transform-origin:50px 50px"' : "";
   const size = o.size ? ` width="${o.size}" height="${o.size}"` : "";
   const aria = o.label ? ` role="img" aria-label="${o.label}"` : ' aria-hidden="true"';
   return `<svg class="signal${o.cls ? " " + o.cls : ""}" data-state="${state}" viewBox="0 0 100 100"${size}${aria} xmlns="http://www.w3.org/2000/svg">` +
