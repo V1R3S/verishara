@@ -5,7 +5,9 @@
 <p align="center"><img src="art/readme/title.en.png" alt="Verishara, with the name in Arabic beside it, فيري إشارة. The logo is a round green lens in a thick ring with a printer's registration mark inside. Slogan: No signal, no police. DeepfakeX Challenge, Digital Identity Protection. Student concept, not an official service" width="100%"></p>
 
 **The problem.** AI can copy an officer's voice, and caller ID can be faked, so people can't tell if a police call is real.
+
 **The idea.** Verishara puts a signal on the phone's call screen that never judges the voice: it checks whether the call is proven, and turns green only then.
+
 **The status.** A student concept for Dubai Police's DeepfakeX Challenge (Digital Identity Protection track), with a working simulation in the browser. Nobody has agreed to build it.
 
 <p align="center">
@@ -42,18 +44,14 @@ Tools that listen for a fake voice have to keep up with every new AI model. Veri
   </tr>
 </table>
 
-| | Who is calling | The signal | What you do |
-|:-:|---|---|---|
-| <img src="art/signal/green.svg" width="56" alt="Green: the mark is whole and upright"> | **A real officer**, calling through the police system | **Green**, by itself. *Dubai Police is on this call.* | Talk normally |
-| <img src="art/signal/red.svg" width="56" alt="Red: the mark is cut in two halves that have slipped apart"> | **A scammer** with a faked police number | **Red**, by itself. *This number says police. The police are not calling you.* | Hang up |
-| <img src="art/signal/unlit.svg" width="56" alt="Unlit: a dark lens with a thin dashed outline of the mark"> | **A stranger** on an unknown number who says he is police | **Unlit.** *Not verified. Real police calls always turn green.* | One tap: hang up and call 901 |
-| <img src="art/signal/green.svg" width="56" alt="Green: the mark is whole and upright"> | **A friend** with a new number | Unlit, until you press **Identity Check**. Then *Ahmed proved it's him with UAE Pass.* | Wait for his proof |
-
-There is a fourth state:
-
-| | | |
-|:-:|---|---|
-| <img src="art/signal/amber.svg" width="56" alt="Amber: the mark is turned to an X, with a dashed circle"> | **Amber** | Checking, or *Cannot check right now* when the hub is offline. **An outage is never shown as red.** |
+<table>
+  <tr><th width="92"></th><th>Who is calling</th><th>The signal</th><th>What you do</th></tr>
+  <tr><td align="center"><img src="art/signal/green.svg" width="64" height="64" alt="Green: the mark is whole and upright"></td><td><b>A real officer</b>, calling through the police system</td><td><b>Green</b>, by itself. <i>Dubai Police is on this call.</i></td><td>Talk normally</td></tr>
+  <tr><td align="center"><img src="art/signal/red.svg" width="64" height="64" alt="Red: the mark is cut in two halves that have slipped apart"></td><td><b>A scammer</b> with a faked police number</td><td><b>Red</b>, by itself. <i>This number says police. The police are not calling you.</i></td><td>Hang up</td></tr>
+  <tr><td align="center"><img src="art/signal/unlit.svg" width="64" height="64" alt="Unlit: a dark lens with a thin dashed outline of the mark"></td><td><b>A stranger</b> on an unknown number who says he is police</td><td><b>Unlit.</b> <i>Not verified. Real police calls always turn green.</i></td><td>One tap: hang up and call 901</td></tr>
+  <tr><td align="center"><img src="art/signal/green.svg" width="64" height="64" alt="Green: the mark is whole and upright"></td><td><b>A friend</b> with a new number</td><td>Unlit, until you press <b>Identity Check</b>. Then <i>Ahmed proved it's him with UAE Pass.</i></td><td>Wait for his proof</td></tr>
+  <tr><td align="center"><img src="art/signal/amber.svg" width="64" height="64" alt="Amber: the mark is turned to an X, with a dashed circle"></td><td><b>Any call</b>, while the phone is checking or the hub is offline</td><td><b>Amber.</b> <i>Checking</i>, or <i>Cannot check right now.</i></td><td><b>An outage is never shown as red</b></td></tr>
+</table>
 
 Every state has its own shape and its own words, so it reads without colour.
 
