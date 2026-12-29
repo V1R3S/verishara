@@ -10,10 +10,14 @@
     "serve": "node scripts/serve.mjs",
     "dev": "node build.mjs && node scripts/serve.mjs",
     "test": "node --test",
-    "images": "node scripts/images.mjs",
-    "contrast": "node scripts/contrast.mjs",
     "check": "node scripts/check-links.mjs",
-    "shots": "node scripts/shots.mjs"
+    "contrast": "node scripts/contrast.mjs",
+    "images": "node scripts/images.mjs",
+    "shots": "node scripts/shots.mjs",
+    "check:demo": "node scripts/demo-check.mjs",
+    "check:behaviour": "node scripts/behaviour-check.mjs",
+    "media:demo": "node scripts/demo-media.mjs",
+    "media:readme": "node scripts/readme-art.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.66.1",

@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const DIST = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "dist");
 const PORT = Number(process.env.PORT ?? 4173);
@@ -18,8 +19,12 @@ createServer(async (request, response) => {
       if (!file.endsWith("/")) { response.writeHead(301, { Location: request.url + "/" }).end(); return; }
       full = path.join(full, "index.html");
     }
-    const body = await readFile(full);
-    response.writeHead(200, { "Content-Type": TYPES[path.extname(full).slice(1)] ?? "application/octet-stream", "Cache-Control": "no-cache" }).end(body);
+    let body = await readFile(full);
+    const type = TYPES[path.extname(full).slice(1)] ?? "application/octet-stream";
+    const headers = { "Content-Type": type, "Cache-Control": "no-cache" };
+    // Text is sent gzipped, as GitHub Pages does, so that speed measurements here are fair.
+    if (/text|javascript|json|svg/.test(type) && /gzip/.test(request.headers["accept-encoding"] ?? "")) { body = gzipSync(body); headers["Content-Encoding"] = "gzip"; }
+    response.writeHead(200, headers).end(body);
   } catch {
     response.writeHead(404, { "Content-Type": "text/plain" }).end("404");
   }
