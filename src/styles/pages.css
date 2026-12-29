@@ -132,9 +132,10 @@
 [dir="rtl"] .stop dt { letter-spacing: 0; font-size: .86rem; }
 .stop dd { margin: .1rem 0 0; font-size: .96rem; }
 @media (max-width: 799px) {
-  .stops { grid-template-columns: 1fr; border-top: 0; border-inline-start: 5px solid var(--night); margin-top: 1rem; gap: 2.2rem; }
+  .stops { grid-template-columns: 1fr; border-top: 0; border-inline-start: 5px solid var(--night); margin-top: 1rem; margin-inline-start: .7rem; gap: 2.2rem; }
   .stop { padding-inline-start: 1.4rem; }
-  .stop-lamp { margin-top: 0; margin-inline-start: calc(-1.4rem - 2rem - 2.5px); }
+  .stop-lamp { margin-top: 0; margin-inline-start: calc(-1.4rem - 1.5rem - 2.5px); align-items: center; }
+  .stop-lamp .signal { width: 3rem; height: 3rem; }
 }
 .plan-notes { max-width: 52rem; }
 

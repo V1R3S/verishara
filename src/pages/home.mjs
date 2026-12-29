@@ -8,7 +8,7 @@ export default function home(h) {
 
   const hero = `
 <section class="hero" data-copy-x="${copySpot.x}" data-copy-y="${copySpot.y}" data-copy-r="${copySpot.radius}">
-  <div class="hero-art">${picture("01-cover", { eager: true, sizes: "(max-aspect-ratio: 16/10) 178vh, 100vw" })}</div>
+  <div class="hero-art">${picture("01-cover", { eager: true, sizes: "(max-aspect-ratio: 1/1) 82vh, (max-width: 700px) 82vh, (max-aspect-ratio: 16/9) 178vh, 100vw" })}</div>
   <div class="hero-words">
     <p class="kicker">${t.kicker}</p>
     <h1 class="title">
