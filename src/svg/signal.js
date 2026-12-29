@@ -1,4 +1,4 @@
-// The Verishara signal: a round lens in a thick ring, with a printer's registration mark inside
+// The Scam-Ishara signal: a round lens in a thick ring, with a printer's registration mark inside
 // (thin circle, vertical line, horizontal line). One drawing, four states.
 // Works in Node (the build writes .svg files) and in the browser (the demo redraws the lens).
 //

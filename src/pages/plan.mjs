@@ -1,17 +1,17 @@
-// The plan: picture 06 and the three stops, set like a ferry timetable.
+// The plan: picture 06 and the three stops.
 
 export default function plan(h) {
-  const { words: w, href, plate, signal, slug, sheet, headline } = h;
+  const { words: w, href, plate, signal, sheet, headline } = h;
   const t = w.plan;
 
   const head = sheet(`
-  ${slug()}
-  <header class="page-head">
-    <p class="kicker">${t.kicker}</p>
-    ${headline("h1", t.h1)}
-    <p class="lede">${t.lede}</p>
-  </header>
-  ${plate("06-three-stops", t.plateCaption, { figure: "wide", sizes: "(min-width: 1320px) 1180px, 94vw", eager: true })}
+  <div class="split">
+    <div class="split-words">
+      ${headline("h1", t.h1)}
+      <p class="lede">${t.lede}</p>
+    </div>
+    ${plate("06-three-stops", t.plateCaption, { sizes: "(min-width: 900px) 50vw, 94vw", eager: true })}
+  </div>
   <ol class="stops">
     ${t.stops.map((s, i) => `
     <li class="stop">

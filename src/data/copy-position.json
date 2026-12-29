@@ -1,7 +1,0 @@
-{
-  "picture": "01-cover",
-  "note": "Where the Copy hides on the cover, as a share of the picture: x from the left edge, y from the top edge, 0 to 1. radius is how close the middle of the loupe must come, as a share of the picture's width.",
-  "x": 0.447,
-  "y": 0.845,
-  "radius": 0.05
-}

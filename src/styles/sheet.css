@@ -1,65 +1,58 @@
-/* A page is a pile of printed sheets: paper or night, with a registration mark in each corner,
-   a slug line like a print shop's notes, and pictures set as plates with captions. */
-.sheet { position: relative; max-width: 1320px; margin: 0 auto 14px; padding: clamp(2.8rem, 6vw, 5rem) clamp(1.1rem, 5vw, 4.5rem); }
-.sheet.paper { background: var(--paper) url("tex/grain-paper.svg"); color: var(--night); }
-.sheet.night { background: var(--night) url("tex/grain-night.svg"); color: var(--paper); border-block: 2px solid var(--paper); }
-@media (min-width: 1334px) { .sheet.night { border: 2px solid var(--paper); } }
+/* A page is a pile of printed sheets, paper or night. The paper is plain on purpose: specks beside words
+   look like dots and accents, above all in Arabic. The grain stays inside the pictures. */
+.sheet { position: relative; max-width: var(--wide); margin: 0 auto .9rem; padding: clamp(2.4rem, 5vw, 4.2rem) var(--side); }
+.sheet.paper { background: var(--paper); color: var(--night); }
+.sheet.night { background: var(--night); color: var(--paper); }
 .sheet > * { position: relative; }
 .sheet > :last-child { margin-bottom: 0; }
 
-.reg { position: absolute; width: 22px; height: 22px; }
-.reg.tl { top: 10px; inset-inline-start: 10px; }
-.reg.tr { top: 10px; inset-inline-end: 10px; }
-.reg.bl { bottom: 10px; inset-inline-start: 10px; }
-.reg.br { bottom: 10px; inset-inline-end: 10px; }
+.reg { position: absolute; width: 1.3rem; height: 1.3rem; }
+.reg.tl { top: .6rem; inset-inline-start: .6rem; }
+.reg.tr { top: .6rem; inset-inline-end: .6rem; }
+.reg.bl { bottom: .6rem; inset-inline-start: .6rem; }
+.reg.br { bottom: .6rem; inset-inline-end: .6rem; }
+.night > .reg { display: none; }
 
-.slug { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 0; margin: 0 0 clamp(1.5rem, 4vw, 3rem); font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; }
-[dir="rtl"] .slug { letter-spacing: 0; font-size: .85rem; }
-.slug span { padding-inline-end: .9rem; }
-.slug span + span { border-inline-start: 2px solid currentColor; padding-inline-start: .9rem; }
-.slug .dots { display: inline-flex; border: 0; padding-inline-end: 0; }
-/* The inks as overlapping dots, like the colour test in a margin. Dots on purpose, never stripes. */
-.dot { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; border: 1.5px solid var(--night); margin-inline-end: -.22rem; }
+/* The five colours as dots. Dots on purpose, never stripes. */
+.dot { display: inline-block; width: .85rem; height: .85rem; border-radius: 50%; border: 1.5px solid var(--night); }
 .dot.night { background: var(--night); } .dot.paper { background: var(--paper); } .dot.green { background: var(--green); }
 .dot.red { background: var(--red); } .dot.amber { background: var(--amber); }
 .dot.big { width: 3.1rem; height: 3.1rem; border-width: 3px; margin: 0; flex: none; }
 
-.kicker { font-size: .82rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 .9rem; display: flex; align-items: center; gap: .7rem; }
-[dir="rtl"] .kicker { letter-spacing: 0; font-size: .95rem; }
-.kicker::before { content: ""; width: 2.2rem; height: 6px; background: var(--green); flex: none; }
-.page-head { margin-bottom: clamp(1.6rem, 4vw, 3rem); max-width: 62rem; }
-.page-head h1 { margin-bottom: .35em; }
-.lede { font-size: clamp(1.15rem, 1.7vw, 1.4rem); line-height: 1.45; max-width: 44rem; }
+.kicker { font-size: 1rem; font-weight: 600; margin: 0 0 1rem; }
+.page-head { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); max-width: 52rem; }
+.page-head h1 { margin-bottom: .3em; }
+.page-head > :last-child { margin-bottom: 0; }
+.lede { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.5; max-width: 42rem; }
 [dir="rtl"] .lede { line-height: 1.75; }
-.note { font-size: .92rem; max-width: 46rem; border-inline-start: 6px solid var(--amber); padding-inline-start: .9rem; }
-.big-note { font: 400 clamp(1.6rem, 3.2vw, 2.5rem)/1.15 var(--display); max-width: 34ch; margin-bottom: .8em; }
-[dir="rtl"] .big-note { line-height: 1.45; }
+.note { font-size: 1.05rem; max-width: 46rem; border-inline-start: 6px solid var(--amber); padding-inline-start: .9rem; }
+.big-note { font: 400 clamp(1.6rem, 3.2vw, 2.2rem)/1.2 var(--display); max-width: 34ch; margin-bottom: .8em; }
+[dir="rtl"] .big-note { line-height: 1.5; }
 
 /* A plate: one picture in a thin frame, with its caption. */
-.plate { margin: 0 0 clamp(1.5rem, 4vw, 2.8rem); }
+.plate { margin: 0 0 clamp(1.5rem, 4vw, 2.6rem); }
 .plate picture, .plate > svg, .missing { display: block; border: 3px solid currentColor; }
 .plate img { width: 100%; }
-.plate figcaption, .caption { font-size: .86rem; line-height: 1.5; margin-top: .65rem; max-width: 68ch; padding-inline-start: .8rem; border-inline-start: 6px solid var(--green); }
-[dir="rtl"] :is(.plate figcaption, .caption) { line-height: 1.7; }
+figcaption, .caption { font-size: 1.05rem; line-height: 1.5; margin-top: .65rem; max-width: 62ch; }
+[dir="rtl"] :is(figcaption, .caption) { line-height: 1.75; }
 .missing { aspect-ratio: 16 / 9; background: var(--night); color: var(--paper); display: grid; place-items: center; font-weight: 600; }
 
-.split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
-.columns { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); margin-bottom: 2rem; }
+.split { display: grid; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+.columns { display: grid; gap: clamp(2rem, 4vw, 3.5rem); margin-bottom: 2rem; }
 @media (min-width: 900px) {
-  .split { grid-template-columns: 5fr 7fr; }
+  .split { grid-template-columns: 1fr 1fr; }
   .split.flip > .split-words { order: 2; }
-  .split.flip { grid-template-columns: 7fr 5fr; }
   .columns { grid-template-columns: 1fr 1fr; }
 }
 .split .plate { margin-bottom: 0; }
-.split-words h2 { margin-bottom: .5em; }
+.split-words > :is(h1, h2) { margin-bottom: .5em; }
+.columns h2 { margin-bottom: .4em; font-size: clamp(1.8rem, 4vw, 2.4rem); }
 
-/* Lists marked with a tiny lens instead of a bullet. */
-.ticks li { position: relative; padding-inline-start: 1.7rem; margin-bottom: .7rem; }
-.ticks li::before { content: ""; position: absolute; inset-inline-start: 0; top: .42em; width: .85rem; height: .85rem; border-radius: 50%; background: var(--green); border: 2.5px solid var(--night); }
-.ticks.on-night li::before, .night .ticks li::before { border-color: var(--paper); }
+/* Lists marked with a tiny green lens instead of a bullet. */
+.ticks li { position: relative; padding-inline-start: 1.8rem; margin-bottom: .8rem; }
+.ticks li::before { content: ""; position: absolute; inset-inline-start: 0; top: .4em; width: .95rem; height: .95rem; border-radius: 50%; background: var(--green); border: 2.5px solid currentColor; }
 
-/* One word printed out of register: the red layer sits off the key layer, and never comes home. */
+/* One word printed out of register: the red layer sits off the main layer. Only fakes look like this. */
 .slipped { text-shadow: var(--slip) calc(var(--slip) * .65) 0 var(--red); }
 
 .signal { width: 3rem; height: 3rem; flex: none; }

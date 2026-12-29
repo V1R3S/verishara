@@ -1,17 +1,19 @@
-/* The ground everything stands on: the page, the header, the footer, links and buttons. */
+/* The ground everything stands on: the page, the menu bar, the footer, links and buttons. */
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--night); color: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
-body { margin: 0; font: 400 1.0625rem/1.6 var(--body); background: var(--night) url("tex/grain-night.svg"); overflow-x: clip; }
+/* The whole page grows with the screen, so a big monitor gets bigger words and not just more empty space. */
+html { font-size: clamp(100%, .5rem + .55vw, 137.5%); background: var(--night); color: var(--paper); -webkit-text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body { margin: 0; font: 400 1.125rem/1.6 var(--body); background: var(--night); overflow-x: clip; }
 :lang(ar) { --body: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif; }
 [dir="rtl"] body { line-height: 1.8; }
 img, svg { display: block; max-width: 100%; }
 img { height: auto; }
 h1, h2, h3, .h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(2.9rem, 8.2vw, 6.6rem); line-height: .96; }
-h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.02; }
-h3, .h3 { font-size: clamp(1.35rem, 2.2vw, 1.7rem); line-height: 1.15; }
-[dir="rtl"] :is(h1, h2, h3, .h3) { line-height: 1.32; }
-p { margin: 0 0 1em; }
+h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: 1; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.08; }
+h3, .h3 { font-size: 1.55rem; line-height: 1.2; }
+[dir="rtl"] :is(h1, h2, h3, .h3) { line-height: 1.35; }
+.sentence-part { display: inline-block; }
+p { margin: 0 0 1em; text-wrap: pretty; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 b, strong { font-weight: 600; }
 code { font: inherit; font-weight: 600; }
@@ -26,47 +28,80 @@ a:hover { text-decoration-thickness: 4px; }
 .skip { position: absolute; inset-inline-start: 1rem; top: -5rem; z-index: 20; background: var(--amber); color: var(--night); padding: .6rem 1rem; font-weight: 600; }
 .skip:focus { top: 1rem; }
 
-/* ---- The header: the mark, the menu, the language switch. */
-.top { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .4rem 1.5rem; padding: .55rem clamp(1rem, 4vw, 2.5rem); background: var(--night) url("tex/grain-night.svg"); border-bottom: 2px solid var(--paper); }
-.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; }
-.brand-mark { width: 2.5rem; height: 2.5rem; flex: none; }
-.brand-name { font: 400 1.7rem/1 var(--display); padding-top: .15em; white-space: nowrap; }
-.brand-other { font: 400 1.05rem/1 var(--display); color: var(--amber); padding-top: .2em; }
-.top nav { position: relative; display: flex; justify-content: center; gap: clamp(.9rem, 2.2vw, 2rem); white-space: nowrap; }
-.top nav a { font-weight: 600; font-size: .98rem; text-decoration: none; padding: .45rem 0; }
-.top nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 4px; text-underline-offset: 7px; }
-.top nav.has-inkline a[aria-current] { text-decoration: none; }
-.top nav a.to-demo { background: var(--amber); color: var(--night); padding: .45rem .9rem; }
-.top nav a.to-demo:hover, .top nav a.to-demo[aria-current] { background: var(--paper); }
-/* The bar of green ink under the sheet you are on. It glides to the link you point at (site.js). */
-.inkline { position: absolute; bottom: 0; inset-inline-start: 0; height: 4px; width: 0; background: var(--green); pointer-events: none; }
-.inkline.ready { transition: translate .35s var(--lock), width .35s var(--lock); }
-.lang { font: 400 1.15rem/1 var(--display); background: var(--paper); color: var(--night); text-decoration: none; padding: .5rem .85rem .35rem; }
-.lang:hover { background: var(--amber); }
-@media (max-width: 900px) {
-  .top { grid-template-columns: 1fr auto; padding-bottom: 0; }
-  .brand { grid-area: 1 / 1; } .lang { grid-area: 1 / 2; }
-  .top nav { grid-area: 2 / 1 / 3 / -1; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * clamp(1rem, 4vw, 2.5rem)); padding-inline: clamp(1rem, 4vw, 2.5rem); gap: 1.15rem; }
-  .top nav::-webkit-scrollbar { display: none; }
-  .top nav a { font-size: .92rem; padding: .5rem 0 .6rem; }
-  .top nav a.to-demo { padding: .3rem .7rem; margin-block: .2rem .3rem; }
-  .brand-mark { width: 2.1rem; height: 2.1rem; }
-  .brand-name { font-size: 1.45rem; }
+/* ---- The menu bar. It floats above the page, as wide as the page, and lets a little of it show through. */
+.top { position: sticky; top: .7rem; z-index: 10; max-width: calc(var(--wide) + 1.4rem); margin: .7rem auto; padding-inline: .7rem; }
+.bar { position: relative; display: flex; align-items: center; gap: .6rem; padding: .5rem .6rem; padding-inline-start: 1rem; border: 1.5px solid var(--bar-line); border-radius: 1rem; background: var(--bar); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 .6rem 1.6rem -.8rem var(--night); }
+@media (prefers-reduced-transparency: reduce) { .bar { background: var(--night); } }
+.brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; border-radius: .6rem; }
+.brand-mark { width: 2.4rem; height: 2.4rem; }
+.brand-name { font: 400 1.6rem/1 var(--display); padding-top: .15em; white-space: nowrap; }
+.bar nav { display: flex; align-items: center; margin-inline: auto; position: relative; }
+.nav-link { position: relative; display: flex; align-items: center; gap: .35rem; font: 600 1.02rem/1 var(--body); color: var(--paper); background: none; border: 0; padding: .8rem .95rem; text-decoration: none; white-space: nowrap; cursor: pointer; border-radius: .6rem; }
+.nav-link[aria-current]::after { content: ""; position: absolute; inset-inline: .95rem; bottom: .3rem; height: 3px; border-radius: 2px; background: var(--green); }
+.chevron { width: .75rem; height: .75rem; transition: rotate .18s ease-out; }
+.mega-button[aria-expanded="true"] .chevron { rotate: 180deg; }
+/* The highlight behind the links glides to the one you point at (site.js): quick start, soft stop. */
+.glide { position: absolute; top: 0; left: 0; height: 100%; width: 0; border-radius: .6rem; background: var(--bar-hover); opacity: 0; pointer-events: none; transition: translate .17s ease-out, width .17s ease-out, opacity .17s ease-out; }
+.glide.on { opacity: 1; }
+.lang { font: 600 1.02rem/1 var(--body); text-decoration: none; padding: .8rem .95rem; border-radius: .6rem; white-space: nowrap; }
+.lang:hover { background: var(--bar-hover); }
+.cta { font: 400 1.25rem/1 var(--display); background: var(--amber); color: var(--night); text-decoration: none; padding: .8rem 1.2rem .6rem; border-radius: .6rem; white-space: nowrap; transition: scale .12s ease-out, background-color .15s ease-out; }
+.cta:hover, .cta[aria-current] { background: var(--paper); }
+.cta:active, .button:active { scale: .97; }
+.burger { display: none; width: 2.9rem; height: 2.9rem; padding: .6rem; background: none; border: 0; border-radius: .6rem; color: var(--paper); cursor: pointer; }
+.burger path { stroke: currentColor; stroke-width: 2.4; fill: none; transform-origin: 12px 12px; transition: transform .18s ease-out; }
+.burger[aria-expanded="true"] .b1 { transform: translateY(4px) rotate(45deg); }
+.burger[aria-expanded="true"] .b2 { transform: translateY(-4px) rotate(-45deg); }
+
+/* The big menu: two short lists and one featured card. It slides down a few pixels as it fades in. */
+.mega { color: var(--night); background: var(--paper); border-radius: 1rem; padding: 1.3rem; display: grid; grid-template-columns: 1fr 1fr 1.05fr; gap: 1rem 1.6rem; }
+.mega-head { font-size: .92rem; font-weight: 600; margin: 0 0 .3rem; padding-inline: .7rem; }
+.mega li a { display: flex; gap: .8rem; align-items: flex-start; padding: .65rem .7rem; border-radius: .6rem; text-decoration: none; line-height: 1.35; transition: background-color .15s ease-out; }
+.mega li a:hover, .mega li a:focus-visible { background: var(--amber); }
+.mega li b { display: block; font-size: 1.05rem; }
+.mega li span span { font-size: .95rem; }
+.menu-icon { width: 1.7rem; height: 1.7rem; flex: none; margin-top: .1rem; }
+.mega-card { display: flex; gap: 1rem; align-items: center; background: var(--night); color: var(--paper); text-decoration: none; border-radius: .8rem; padding: 1rem; line-height: 1.4; }
+.mega-card picture { flex: 0 0 6rem; }
+.mega-card b { display: block; font: 400 1.5rem/1.2 var(--display); margin-block: .5rem .2rem; }
+.mega-card > span > span:last-child { font-size: .98rem; }
+.mega-card:hover b { color: var(--amber); }
+.tag { display: inline-block; background: var(--green); color: var(--night); font-size: .85rem; font-weight: 600; line-height: 1.3; padding: .15rem .6rem; border-radius: 1rem; }
+
+@media (min-width: 62rem) {
+  .bar nav { position: static; }
+  .mega { position: absolute; top: calc(100% + .55rem); inset-inline: 0; border: 1.5px solid var(--bar-line); box-shadow: 0 1.2rem 2.4rem -1rem var(--night); opacity: 0; translate: 0 -8px; visibility: hidden; }
+  .mega.open { opacity: 1; translate: 0 0; visibility: visible; }
 }
-@media (max-width: 420px) { .brand-other { display: none; } }
+/* The fade is only switched on by a press or a pointer (site.js), so turning a phone never makes a menu flash. */
+.fades { transition: opacity .16s ease-out, translate .16s ease-out, visibility 0s .16s; }
+.fades.open { transition-delay: 0s; }
+/* On a narrow screen the menu folds away behind one button. */
+@media (max-width: 61.99rem) {
+  .burger { display: block; }
+  .brand { margin-inline-end: auto; }
+  .bar .cta { display: none; }
+  .bar nav { position: absolute; top: calc(100% + .5rem); inset-inline: 0; display: grid; gap: .2rem; max-height: calc(100svh - 6.5rem); overflow-y: auto; background: var(--night); border: 1.5px solid var(--bar-line); border-radius: 1rem; padding: .7rem; opacity: 0; translate: 0 -8px; visibility: hidden; }
+  .bar nav.open { opacity: 1; translate: 0 0; visibility: visible; }
+  .glide, .chevron, .mega-button { display: none; }
+  .nav-link { font-size: 1.15rem; padding: 1rem .8rem; }
+  .nav-link[aria-current]::after { inset-inline: .8rem auto; width: 2.5rem; }
+  .mega { grid-template-columns: 1fr; order: 2; margin-top: .4rem; padding: .9rem; }
+  .mega-card { order: -1; }
+}
+@media (max-width: 26rem) { .brand-name { font-size: 1.4rem; } .bar { padding-inline-start: .7rem; gap: .2rem; } .lang { padding-inline: .6rem; } }
 
-/* ---- Buttons are flat blocks of ink. No shadow: a shadow would be a slipped layer, and only fakes slip. */
-.button { display: inline-block; font: 400 1.4rem/1 var(--display); background: var(--night); color: var(--paper); border: 3px solid var(--night); padding: .7rem 1.4rem .5rem; text-decoration: none; transition: background-color .15s, color .15s; }
+/* ---- Buttons are flat blocks of ink. */
+.button { display: inline-block; font: 400 1.4rem/1 var(--display); background: var(--night); color: var(--paper); border: 3px solid var(--night); padding: .75rem 1.4rem .55rem; text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, scale .12s ease-out; }
+[dir="rtl"] .button { line-height: 1.3; padding-block: .55rem; }
 .button:hover { background: var(--green); color: var(--night); }
-.button:active { translate: 0 2px; }
 .night .button, .hero .button, .button.on-night { background: var(--amber); color: var(--night); border-color: var(--amber); }
-.night .button:hover, .hero .button:hover, .button.on-night:hover { background: var(--paper); border-color: var(--paper); }
+.hero .button.quiet { background: none; color: var(--paper); border-color: var(--paper); }
+.night .button:hover, .hero .button:hover, .button.on-night:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
 
-/* ---- The footer. The disclaimer is on every page. */
-.foot { padding: clamp(2.5rem, 7vw, 5rem) clamp(1.1rem, 5vw, 4.5rem) 2.5rem; max-width: 1320px; margin-inline: auto; }
-.foot-slogan { font: 400 clamp(2.6rem, 8.5vw, 6.5rem)/1 var(--display); margin: 0 0 1.5rem; }
-[dir="rtl"] .foot-slogan { line-height: 1.3; }
-.disclaimer { margin-bottom: 2rem; }
-.stamp-word { display: inline-block; border: 3px solid var(--amber); color: var(--amber); font-weight: 600; padding: .45rem 1rem; font-size: 1.05rem; }
-.foot-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: .5rem 2.5rem; font-size: .9rem; border-top: 2px solid var(--paper); padding-top: 1.2rem; }
-.foot-links { display: flex; gap: 1.2rem; flex-wrap: wrap; font-weight: 600; }
+/* ---- The footer. */
+.foot { padding: clamp(2.5rem, 6vw, 4.5rem) var(--side) 2.5rem; max-width: var(--wide); margin-inline: auto; }
+.foot-slogan { font: 400 clamp(2.6rem, 8vw, 5.4rem)/1 var(--display); margin: 0 0 1.5rem; }
+[dir="rtl"] .foot-slogan { line-height: 1.35; }
+.foot-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .5rem 2.5rem; font-size: 1rem; text-wrap: balance; border-top: 2px solid var(--paper); padding-top: 1.2rem; }
+.foot-links { display: flex; gap: .5rem 1.2rem; flex-wrap: wrap; font-weight: 600; align-content: flex-start; }

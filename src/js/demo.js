@@ -12,6 +12,14 @@ const calls = [...document.querySelectorAll(".pick-stamp")];
 const attacks = [...document.querySelectorAll(".attack")];
 const modes = [...document.querySelectorAll(".mode")];
 const soundButton = document.querySelector(".sound");
+const nextButton = document.querySelector(".next");
+const ORDER = ["call1", "call2", "call3", "call4", ...attacks.map((button) => button.dataset.attack)];
+const labelOf = (key) => (key.startsWith("call") ? words.demo.calls[key.slice(4) - 1] : words.demo.attacks.find((a) => a.key === key)).label;
+// Bring a part into view, but only if its top is not on the screen already.
+function bring(part) {
+  const top = part.getBoundingClientRect().top;
+  if (top < 80 || top > innerHeight * 0.6) scrollTo({ top: top + scrollY - 100 });
+}
 let world = null;
 let sound = false;
 
@@ -24,7 +32,11 @@ async function play(key) {
   // A link such as /demo/?call=2 opens exactly this call. Slides can point at it.
   history.replaceState(null, "", isCall ? `?call=${key.slice(4)}` : `?attack=${key}`);
 
-  stage.begin();
+  stage.begin(key);
+  // The button under the answer leads to the next story, so one can simply keep pressing it.
+  const following = ORDER[(ORDER.indexOf(key) + 1) % ORDER.length];
+  nextButton.textContent = `${words.demo.next}: ${labelOf(following)}`;
+  nextButton.onclick = () => { play(following); bring(document.querySelector(".bench")); };
   // Every story starts from a clean hub, online, with the same approved list.
   world.hub = P.createHub(world.authorities);
   world.hubOnline = true;
@@ -42,8 +54,9 @@ function setMode(mode) {
   document.querySelector(".pick-attacks").hidden = mode !== "fool";
 }
 
-for (const button of calls) button.addEventListener("click", () => play("call" + button.dataset.call));
-for (const button of attacks) button.addEventListener("click", () => play(button.dataset.attack));
+const bench = document.querySelector(".bench");
+for (const button of calls) button.addEventListener("click", () => { play("call" + button.dataset.call); bring(bench); });
+for (const button of attacks) button.addEventListener("click", () => { play(button.dataset.attack); bring(bench); });
 for (const button of modes) button.addEventListener("click", () => play(button.dataset.mode === "calls" ? "call1" : "tamper"));
 soundButton.addEventListener("click", () => {
   sound = !sound; // off by default
@@ -51,9 +64,6 @@ soundButton.addEventListener("click", () => {
   soundButton.textContent = sound ? words.demo.sound.on : words.demo.sound.off;
   if (sound) ring();
 });
-
-// On a narrow screen the exchange starts folded under the phone.
-if (matchMedia("(max-width: 1099px)").matches) document.querySelector(".exchange").open = false;
 
 world = await createWorld(words);
 const query = new URLSearchParams(location.search);

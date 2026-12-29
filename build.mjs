@@ -12,7 +12,7 @@ import path from "node:path";
 import en from "./src/content/en.mjs";
 import ar from "./src/content/ar.mjs";
 import { signalSvg, regMark, STATES } from "./src/svg/signal.js";
-import { hubDiagram } from "./src/svg/hub-diagram.js";
+import { hubDiagram, hubDiagramTall } from "./src/svg/hub-diagram.js";
 import { layout } from "./src/layout.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -35,7 +35,6 @@ const tokens = await readFile(at("src/styles/tokens.css"), "utf8");
 const INKS = Object.fromEntries([...tokens.matchAll(/--(night|paper|green|red|amber):\s*(#[0-9a-fA-F]{6})/g)].map((m) => [m[1], m[2]]));
 
 const manifest = JSON.parse(await readFile(at("art/manifest.json"), "utf8").catch(() => "{}"));
-const copySpot = JSON.parse(await readFile(at("src/data/copy-position.json"), "utf8"));
 
 // ---- Helpers that every page receives.
 function helpers(lang, page) {
@@ -62,21 +61,17 @@ function helpers(lang, page) {
     `<figure class="plate ${o.figure ?? ""}">${picture(name, o)}<figcaption>${caption}</figcaption></figure>`;
 
   const signal = (state, o = {}) => signalSvg(state, o);
-  const hub = () => hubDiagram(words.hub, { mirror: words.dir === "rtl" });
+  const hub = () => hubDiagram(words.hub, { mirror: words.dir === "rtl" }) + hubDiagramTall(words.hub, { mirror: words.dir === "rtl" });
 
-  // The line at the top of a sheet, like the notes a print shop leaves in the margin.
-  const n = PAGES.indexOf(page) + 1;
-  const slug = () =>
-    `<p class="slug"><span>${words.name}</span><span>${words.sheet.of} ${n}/${PAGES.length}</span><span>${words.nav[page.key]}</span>` +
-    `<span class="dots" role="img" aria-label="${words.sheet.inks}">${["night", "green", "red", "amber", "paper"].map((k) => `<i class="dot ${k}"></i>`).join("")}</span></p>`;
   // One sheet of paper (or of night), with a registration mark in each corner.
   const sheet = (inner, { ground = "paper", cls = "", id = "" } = {}) =>
     `<section class="sheet ${ground} ${cls}"${id ? ` id="${id}"` : ""}>${["tl", "tr", "bl", "br"].map((c) => regMark(c)).join("")}${inner}</section>`;
+  // Each sentence of a headline stays together on its line when there is room.
   // A headline whose ink layers slide into register when it arrives. One word may stay slipped: the fake.
   const headline = (tag, text, fake) =>
-    `<${tag} class="ink">${fake ? text.replace(fake, `<span class="slipped">${fake}</span>`) : text}</${tag}>`;
+    `<${tag} class="ink">${text.split(/(?<=[.؟?]) /).map((s) => `<span class="sentence-part">${s}</span>`).join(" ").replace(fake ?? "\0", `<span class="slipped">${fake}</span>`)}</${tag}>`;
 
-  return { words, lang, page, base, home, href, picture, plate, signal, hub, slug, sheet, headline, esc, copySpot, PAGES, INKS, manifest };
+  return { words, lang, page, base, home, href, picture, plate, signal, hub, sheet, headline, esc, PAGES, INKS, manifest };
 }
 
 export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -117,30 +112,15 @@ for (const [lang, { words }] of Object.entries(LANGS)) {
     .replace(/(<title)/, `<rect width="960" height="620" fill="${INKS.paper}"/>$1`);
   await writeFile(at("art/diagram", `hub.${lang}.svg`), drawing + "\n");
 }
-const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Verishara">${signalSvg("green", { inks: INKS }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
+const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Scam-Ishara">${signalSvg("green", { inks: INKS }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`;
 await mkdir(at("art/logo"), { recursive: true });
-await writeFile(at("art/logo/verishara-mark.svg"), logo + "\n");
+await writeFile(at("art/logo/scam-ishara-mark.svg"), logo + "\n");
 // The tab icon: the same mark on a disc of paper, so it shows on light and on dark tabs.
 await writeFile(at("dist/favicon.svg"), logo.replace(/(<svg[^>]*>)/, `$1<circle cx="50" cy="50" r="50" fill="${INKS.paper}"/>`));
 
-// ---- Paper grain and halftone dots, as tiny SVG tiles in our own inks. Flat specks: no blur, no gradient.
-function specks(ink, count, size, seed) {
-  let s = seed;
-  const rnd = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; // a small repeatable dice
-  let d = "";
-  for (let i = 0; i < count; i++) {
-    const w = rnd() < 0.9 ? 1 : 2;
-    d += `M${Math.floor(rnd() * size)} ${Math.floor(rnd() * size)}h${w}v1h-${w}z`;
-  }
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><path d="${d}" fill="${ink}"/></svg>`;
-}
-const dots = (ink, r) => `<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12"><circle cx="3" cy="3" r="${r}" fill="${ink}"/><circle cx="9" cy="9" r="${r}" fill="${ink}"/></svg>`;
+// ---- The torn edge of the printed message, as a tiny tile.
 await mkdir(at("dist/assets/tex"), { recursive: true });
-await writeFile(at("dist/assets/tex/grain-paper.svg"), specks(INKS.night, 64, 220, 7));
-await writeFile(at("dist/assets/tex/grain-night.svg"), specks(INKS.paper, 40, 220, 11));
-for (const ink of ["night", "green", "red", "amber", "paper"]) await writeFile(at("dist/assets/tex", `dots-${ink}.svg`), dots(INKS[ink], 1.7));
 await writeFile(at("dist/assets/tex/perf-paper.svg"), `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><circle cx="8" cy="0" r="5" fill="${INKS.paper}"/></svg>`);
-await writeFile(at("dist/assets/tex/perf-night.svg"), `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="8"><circle cx="8" cy="0" r="5" fill="${INKS.night}"/></svg>`);
 
 // ---- 4: styles, scripts, fonts, pictures.
 const styleOrder = ["tokens.css", "fonts.css", "base.css", "sheet.css", "pages.css", "motion.css"];
@@ -148,13 +128,13 @@ let css = "";
 for (const name of styleOrder) css += `/* ${name} */\n` + (await readFile(at("src/styles", name), "utf8")) + "\n";
 await writeFile(at("dist/assets/site.css"), css);
 if (existsSync(at("src/styles/demo.css"))) await cp(at("src/styles/demo.css"), at("dist/assets/demo.css"));
-for (const dir of ["js", "svg", "protocol", "fonts", "data"]) {
+for (const dir of ["js", "svg", "protocol", "fonts"]) {
   if (existsSync(at("src", dir))) await cp(at("src", dir), at("dist/assets", dir), { recursive: true });
 }
 await cp(at("art"), at("dist/art"), { recursive: true, filter: (src) => !/\.(md|py)$/.test(src) && !src.includes(`${path.sep}readme${path.sep}`) });
-if (existsSync(at("Verishara-slides.pdf"))) await cp(at("Verishara-slides.pdf"), at("dist/Verishara-slides.pdf"));
+if (existsSync(at("Scam-Ishara-slides.pdf"))) await cp(at("Scam-Ishara-slides.pdf"), at("dist/Scam-Ishara-slides.pdf"));
 await writeFile(at("dist/.nojekyll"), "");
-await writeFile(at("dist/404.html"), `<!doctype html><meta charset="utf-8"><title>Verishara</title><meta http-equiv="refresh" content="0; url=./"><a href="./">Verishara</a>`);
+await writeFile(at("dist/404.html"), `<!doctype html><meta charset="utf-8"><title>Scam-Ishara</title><meta http-equiv="refresh" content="0; url=./"><a href="./">Scam-Ishara</a>`);
 
 // The demo works offline after the first visit: the service worker needs the list of files to keep.
 if (existsSync(at("src/sw.js"))) {

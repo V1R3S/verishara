@@ -1,98 +1,126 @@
-/* The demo: a phone on a printed sheet, the callers on one side, the exchange on the other. */
-.page-demo { padding-bottom: 2.4rem; }
-.page-demo .foot { padding-bottom: 4rem; }
-.demo-sheet { padding-top: clamp(1.6rem, 3vw, 2.6rem); }
-.demo-sheet .slug { margin-bottom: 1.2rem; }
-.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(1.2rem, 3vw, 2.2rem); border-bottom: 3px solid var(--night); padding-bottom: 1.2rem; }
-.demo-head h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); margin-bottom: .15em; }
-.demo-head .lede { margin: 0; font-size: 1.1rem; }
+/* The demo. Read it from the top: 1. pick a caller. 2. The phone on one side, and beside it what is happening and why.
+   Everything technical is folded away under "Under the hood". */
+.demo-sheet { padding-top: clamp(1.8rem, 3vw, 2.8rem); }
+.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.2rem 2rem; margin-bottom: 1.8rem; }
+.demo-head h1 { margin-bottom: .2em; }
+.demo-head .lede { margin: 0; }
 .modes { display: flex; border: 3px solid var(--night); }
-.mode { font: 400 1.25rem/1 var(--display); padding: .7rem 1.1rem .5rem; border: 0; background: var(--paper); color: var(--night); cursor: pointer; }
+.mode { font: 400 1.4rem/1 var(--display); padding: .85rem 1.3rem .65rem; border: 0; background: var(--paper); color: var(--night); cursor: pointer; }
+[dir="rtl"] .mode { line-height: 1.3; padding-block: .6rem; }
 .mode + .mode { border-inline-start: 3px solid var(--night); }
 .mode[aria-pressed="true"] { background: var(--night); color: var(--paper); }
 .mode:hover:not([aria-pressed="true"]) { background: var(--amber); }
 
-.bench { display: grid; gap: 1.6rem; grid-template-areas: "pick" "phone" "verdict" "exchange"; }
-.bench > * { min-width: 0; }
-.pick { grid-area: pick; } .phone-wrap { grid-area: phone; } .verdict { grid-area: verdict; } .exchange { grid-area: exchange; }
-@media (min-width: 1100px) {
-  .bench { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr); grid-template-rows: auto 1fr; grid-template-areas: "pick phone exchange" "verdict phone exchange"; gap: 1.4rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
-}
-.pick .h3, .exchange summary .h3 { margin-bottom: .7rem; }
+/* The numbered headings: 1, 2. */
+.step-title { display: flex; align-items: center; gap: .7rem; font-size: 1.9rem; margin-bottom: 1rem; }
+.step-title > span { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--night); color: var(--paper); display: grid; place-items: center; font-size: 1.5rem; line-height: 1; padding-top: .12em; flex: none; }
 
-/* ---- The four stamps. On a narrow screen they become one row you can swipe. */
-.stamps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
-.pick-stamp { position: relative; display: block; padding: .45rem; border: 3px solid transparent; background: none; color: var(--night); font: inherit; text-align: start; cursor: pointer; }
-.pick-stamp picture, .pick-stamp img { display: block; width: 100%; }
-.pick-stamp:hover { border-color: var(--night); }
-.pick-stamp[aria-pressed="true"] { border-color: var(--night); background: var(--night); color: var(--paper); }
-.pick-n { position: absolute; top: -.5rem; inset-inline-start: -.5rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--amber); color: var(--night); border: 3px solid var(--night); display: grid; place-items: center; font: 400 1.15rem/1 var(--display); padding-top: .12em; z-index: 1; }
-.pick-label { display: block; margin-top: .45rem; line-height: 1.25; }
-.pick-label b { display: block; font: 400 1.25rem/1.15 var(--display); }
+/* ---- Step 1: the callers, or the attacks. */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.cards.five { grid-template-columns: repeat(5, 1fr); }
+.pick-card { display: flex; align-items: center; gap: .9rem; padding: .7rem; border: 3px solid var(--night); background: var(--paper); color: var(--night); font: inherit; text-align: start; cursor: pointer; transition: background-color .15s, scale .12s ease-out; }
+.pick-card:hover { background: var(--amber); }
+.pick-card:active { scale: .98; }
+.pick-card[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+.pick-card picture { flex: 0 0 4.6rem; }
+.pick-label { line-height: 1.35; }
+.pick-label b { display: block; font: 400 1.4rem/1.15 var(--display); margin-bottom: .15rem; }
 [dir="rtl"] .pick-label b { line-height: 1.4; }
-.pick-label span { font-size: .84rem; }
-@media (max-width: 1099px) {
-  .stamps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .6rem; padding: .6rem .6rem .8rem; margin-inline: -.6rem; scrollbar-width: thin; }
-  .pick-stamp { flex: 0 0 8.6rem; scroll-snap-align: start; }
-  .attacks { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.pick-label span { font-size: 1rem; }
+.pick-n { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--red); color: var(--night); border: 3px solid var(--night); display: grid; place-items: center; font: 400 1.5rem/1 var(--display); padding-top: .12em; flex: none; }
+.pick-card[aria-pressed="true"] .pick-n { border-color: var(--paper); }
+@media (max-width: 68rem) { .cards, .cards.five { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 34rem) {
+  .cards, .cards.five { gap: .6rem; }
+  .pick-card { padding: .6rem; }
+  .pick-card picture, .attack .pick-n { display: none; }
+  .pick-label b { font-size: 1.2rem; }
+  .modes { width: 100%; } .mode { flex: 1; padding-inline: .5rem; font-size: 1.25rem; }
 }
 
-/* ---- The five attacks. */
-.attacks { display: grid; gap: .6rem; }
-.attack { position: relative; display: block; text-align: start; font: inherit; color: var(--night); background: var(--paper); border: 3px solid var(--night); padding: .6rem .8rem .55rem 2.2rem; padding-inline: 2.2rem .8rem; cursor: pointer; margin-inline-start: .5rem; }
-.attack .pick-n { top: 50%; translate: 0 -50%; inset-inline-start: -1rem; background: var(--red); }
-.attack .pick-label { margin: 0; }
-.attack:hover { background: var(--amber); }
-.attack[aria-pressed="true"] { background: var(--night); color: var(--paper); }
-.sound { margin-top: 1.2rem; font: inherit; font-size: .85rem; font-weight: 600; background: none; border: 2px solid var(--night); color: var(--night); padding: .35rem .7rem; cursor: pointer; }
-.sound[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+/* ---- Step 2: the phone, and the story beside it. */
+.bench { display: grid; gap: 2rem clamp(2rem, 5vw, 5rem); margin-top: 2.2rem; padding-top: 2.2rem; border-top: 3px solid var(--night); }
+.bench > * { min-width: 0; }
+@media (min-width: 52rem) { .bench { grid-template-columns: 23rem minmax(0, 1fr); align-items: start; } }
 
-/* ---- The phone. Our own call screen: the lens first, then who, then what to do. */
 .phone-wrap { display: grid; justify-items: center; }
-.phone { width: min(308px, 88vw); background: var(--night); border-radius: 36px; padding: 13px; position: relative; }
-.phone-ear { width: 64px; height: 7px; border-radius: 4px; background: var(--paper); margin: 2px auto 9px; }
-.screen { border: 2.5px solid var(--paper); border-radius: 24px; min-height: 566px; color: var(--paper); padding: .8rem .85rem .9rem; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--night) url("tex/grain-night.svg"); }
+.phone { width: min(23rem, 100%); background: var(--night); border-radius: 2.6rem; padding: .9rem; }
+.phone-ear { width: 4.5rem; height: .45rem; border-radius: .3rem; background: var(--paper); margin: .15rem auto .65rem; }
+.screen { border: 2.5px solid var(--paper); border-radius: 1.8rem; min-height: 41rem; color: var(--paper); padding: 1.1rem 1.1rem 1.2rem; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--night); }
 .screen p { margin: 0; }
-.status { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem !important; }
-[dir="rtl"] .status { letter-spacing: 0; font-size: .9rem; }
-.lens-box { width: 132px; height: 132px; }
+.status { font-size: 1rem; font-weight: 600; }
+.caller-name { font: 400 2rem/1.15 var(--display); margin-top: .15rem !important; }
+[dir="rtl"] .caller-name { line-height: 1.4; }
+.caller-number { font-weight: 600; font-size: 1.15rem; }
+.lens-box { width: 9.5rem; height: 9.5rem; margin-top: .9rem; }
 .lens-box .signal { width: 100%; height: 100%; }
-.state-name { font: 400 1.75rem/1.1 var(--display); margin-top: .35rem !important; }
+.state-name { font: 400 2.1rem/1.1 var(--display); margin-top: .5rem !important; }
 [dir="rtl"] .state-name { line-height: 1.35; }
 .screen[data-state="green"] .state-name { color: var(--green); }
 .screen[data-state="red"] .state-name { color: var(--red); }
 .screen[data-state="amber"] .state-name { color: var(--amber); }
-.caller-name { font: 400 1.55rem/1.15 var(--display); margin-top: .5rem !important; }
-[dir="rtl"] .caller-name { line-height: 1.4; }
-.caller-number { font-weight: 600; font-size: 1rem; letter-spacing: .03em; }
-.state-line { font-weight: 600; font-size: .98rem; line-height: 1.35; min-height: 3.5em; display: grid; place-items: center; margin-top: .55rem !important; padding: .35rem .2rem; border-block: 3px solid var(--paper); width: 100%; }
-.screen[data-state="green"] .state-line { border-color: var(--green); }
-.screen[data-state="red"] .state-line { border-color: var(--red); }
-.screen[data-state="amber"] .state-line { border-color: var(--amber); }
-.said { width: 100%; margin-top: .6rem; background: var(--paper); color: var(--night); text-align: start; padding: .45rem .6rem .5rem; min-height: 6.1rem; flex: 1; }
-.said-who { display: block; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
-[dir="rtl"] .said-who { letter-spacing: 0; font-size: .8rem; }
-.said-text { font-size: .93rem; line-height: 1.35; }
+.state-line { font-size: 1.1rem; line-height: 1.4; min-height: 3.1em; margin-top: .2rem !important; text-wrap: balance; }
+.said { width: 100%; margin-top: .5rem; background: var(--paper); color: var(--night); text-align: start; padding: .7rem .9rem; min-height: 7.4rem; flex: 1; border-radius: .8rem; }
+.said-who { display: block; font-size: .95rem; font-weight: 600; }
+.said-text { font-size: 1.1rem; line-height: 1.4; }
 [dir="rtl"] .said-text { line-height: 1.6; }
 .said-text::after { content: ""; display: inline-block; width: .5em; height: 1em; vertical-align: -.15em; margin-inline-start: 2px; background: var(--night); }
-.screen[data-phase="idle"] .said-text::after, .screen[data-phase="ended"] .said-text::after { display: none; }
-.actions { width: 100%; display: grid; gap: .45rem; margin-top: .6rem; }
-.act { font: 400 1.2rem/1.1 var(--display); padding: .7rem .6rem .5rem; border: 3px solid var(--amber); background: var(--amber); color: var(--night); cursor: pointer; width: 100%; }
-[dir="rtl"] .act { line-height: 1.4; padding-block: .45rem; }
-.act.second { background: none; color: var(--paper); border-color: var(--paper); font-size: 1.05rem; padding-block: .5rem .35rem; }
+.screen:not([data-phase="talking"]) .said-text::after { display: none; }
+.actions { width: 100%; display: grid; gap: .5rem; margin-top: .8rem; }
+.act { font: 400 1.45rem/1.1 var(--display); padding: .85rem .6rem .65rem; border: 3px solid var(--amber); border-radius: .8rem; background: var(--amber); color: var(--night); cursor: pointer; width: 100%; transition: scale .12s ease-out; }
+[dir="rtl"] .act { line-height: 1.4; padding-block: .5rem; }
+.act:active { scale: .97; }
+.act.second { background: none; color: var(--paper); border-color: var(--paper); font-size: 1.25rem; padding-block: .6rem .45rem; }
 .act:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
-.act:focus-visible, .screen :focus-visible { outline-color: var(--paper); }
-.demo-only { margin-top: .6rem !important; font-weight: 600; font-size: .92rem; border: 2px solid var(--amber); color: var(--amber); padding: .35rem .6rem; width: 100%; }
-/* Only after the lens has turned red are the scammer's name and number printed slipped. Before that they look perfect. */
-.screen .slipped { text-shadow: .075em .05em 0 var(--red); }
+.screen :focus-visible { outline-color: var(--paper); }
+.demo-only { margin-top: .7rem !important; font-weight: 600; font-size: 1.05rem; color: var(--amber); }
+/* Only after the signal has turned red are the scammer's name and number printed slipped. Before that they look perfect. */
+.screen .slipped { text-shadow: .06em .04em 0 var(--red); }
 .announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.made-up { font-size: .8rem; margin: .7rem 0 0; }
+.made-up { font-size: 1rem; margin: .8rem 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .3rem .9rem; }
+.sound { font: inherit; font-weight: 600; background: none; border: 2px solid var(--night); color: var(--night); padding: .3rem .8rem; cursor: pointer; }
+.sound[aria-pressed="true"] { background: var(--night); color: var(--paper); }
 
-/* ---- The exchange. */
-.exchange summary { cursor: pointer; list-style-position: inside; }
+/* The three plain sentences: the caller, the hub, your phone. A line joins them, like a wire. */
+.path li { position: relative; display: grid; grid-template-columns: 3.2rem 1fr; gap: 1.1rem; padding-bottom: 1.4rem; min-height: 6.6rem; }
+.path li:not(:last-child)::before { content: ""; position: absolute; inset-inline-start: calc(1.6rem - 2px); top: 3.2rem; bottom: 0; width: 4px; background: var(--night); }
+.path-mark { width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 3px solid var(--night); background: var(--paper); display: grid; place-items: center; font: 600 1.6rem/1 var(--body); }
+.path h3 { font-size: 1.6rem; }
+.path p { margin: .1rem 0 0; font-size: 1.25rem; line-height: 1.45; max-width: 36rem; }
+[dir="rtl"] .path p { line-height: 1.7; }
+.path [data-kind="idle"] .path-mark { border-style: dashed; }
+.path [data-kind="busy"] .path-mark { border-style: dashed; background: var(--amber); }
+.path [data-kind="busy"] .path-mark::before { content: "…"; }
+.path [data-kind="good"] .path-mark { background: var(--green); }
+.path [data-kind="good"] .path-mark::before { content: "✓"; }
+.path [data-kind="bad"] .path-mark { background: var(--red); }
+.path [data-kind="bad"] .path-mark::before { content: "✕"; }
+.path [data-kind="amber"] .path-mark { background: var(--amber); }
+.path [data-kind="amber"] .path-mark::before { content: "?"; }
+.path [data-kind="plain"] .path-mark { background: var(--night); color: var(--paper); }
+.path [data-kind="plain"] .path-mark::before { content: "–"; }
+
+/* The answer, in its colour. */
+.verdict { border: 3px solid var(--night); }
+.verdict-title { font-size: clamp(1.7rem, 4vw, 2.3rem); padding: .7rem 1.2rem .5rem; border-bottom: 3px solid var(--night); }
+.verdict[data-state="green"] .verdict-title { background: var(--green); }
+.verdict[data-state="red"] .verdict-title { background: var(--red); }
+.verdict[data-state="amber"] .verdict-title { background: var(--amber); }
+.verdict[data-state="unlit"] .verdict-title { background: var(--night); color: var(--paper); }
+.verdict-body { padding: 1.1rem 1.2rem 1.3rem; }
+.verdict-body p { font-size: 1.25rem; line-height: 1.5; margin-bottom: .6rem; }
+[dir="rtl"] .verdict-body p { line-height: 1.7; }
+.next { margin-top: .5rem; }
+
+/* ---- Under the hood: for whoever wants to see the wires, the message and every step. */
+.exchange { margin-top: 2.6rem; border: 3px solid var(--night); }
+.exchange summary { cursor: pointer; padding: 1rem 1.2rem; list-style-position: inside; }
+.exchange summary:hover { background: var(--amber); }
 .exchange summary .h3 { display: inline; }
-.fold-note { font-size: .9rem; }
-.exchange-map { width: 100%; max-width: 27rem; height: auto; margin: .6rem auto 1rem; border: 3px solid var(--night); background: var(--paper); }
+.exchange-in { display: grid; gap: 2rem; padding: 1.2rem; border-top: 3px solid var(--night); }
+.exchange-in > * { min-width: 0; }
+@media (min-width: 60rem) { .exchange-in { grid-template-columns: 1fr 1.1fr; } }
+.exchange-map { width: 100%; max-width: 32rem; height: auto; margin: 0 auto; border: 3px solid var(--night); background: var(--paper); }
 .exchange-map .display { font-family: var(--display); }
 .exchange-map .body { font-family: var(--body); font-weight: 600; }
 .exchange-map .block { fill: var(--night); }
@@ -120,50 +148,42 @@
 .exchange-map .capsule.on, #x-held.on, #x-offline.on, #n-confirm.on { display: block; }
 #n-confirm.done .tag { fill: var(--green); }
 
-.mini-title { font: 600 .74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: .1em; margin: 1rem 0 .45rem; }
-[dir="rtl"] .mini-title { letter-spacing: 0; font-size: .9rem; }
-.log { counter-reset: step; display: grid; gap: .3rem; font-size: .9rem; min-height: 3rem; }
-.log li { counter-increment: step; display: grid; grid-template-columns: 1.7rem 1fr; align-items: baseline; padding: .28rem 0; border-top: 1.5px solid var(--night); line-height: 1.4; }
-.log li::before { content: counter(step); font: 400 1.05rem/1 var(--display); }
-.log li.bad { font-weight: 600; }
-.log li.bad::before { content: "✕"; font-family: var(--body); font-weight: 600; }
-.log li.good::before { content: "＋"; font-family: var(--body); font-weight: 600; }
-.event-box { position: relative; }
-.event-box .ticket-body { font-size: .74rem; padding: .95rem .8rem; gap: .1rem .7rem; }
-.event-box .ticket-body .k { padding-inline-start: .6rem; }
-.event-box .changed { color: var(--paper); text-shadow: .09em .07em 0 var(--red); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
-.no-event { font-size: .9rem; border: 2px dashed var(--night); padding: .6rem .8rem; margin: 0; }
-.hub-said { display: inline-block; margin-top: .5rem; font-weight: 600; font-size: .9rem; border: 3px solid var(--night); padding: .25rem .7rem; }
+
+.mini-title { font-size: 1.35rem; margin: 1.6rem 0 .6rem; }
+.mini-title:first-child { margin-top: 0; }
+.log { counter-reset: step; min-height: 3rem; }
+.log li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; align-items: baseline; padding: .45rem 0; border-top: 1.5px solid var(--night); line-height: 1.45; }
+.log li::before { content: counter(step); font: 400 1.2rem/1 var(--display); }
+.log li.bad, .log li.good { font-weight: 600; }
+.event-box .ticket-body { font-size: clamp(.86rem, 2vw, .98rem); }
+.event-box .changed { color: var(--paper); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 4px; }
+.no-event { border: 2px dashed var(--night); padding: .7rem .9rem; margin: 0; }
+.hub-said { display: inline-block; margin: .7rem 0 0; font-weight: 600; border: 3px solid var(--night); padding: .3rem .8rem; }
 .hub-said.refused { border-color: var(--red); }
 .hub-said.accepted { border-color: var(--green); }
-.verdict { border-top: 3px solid var(--night); }
-.verdict p { font: 400 clamp(1.4rem, 2.1vw, 1.9rem)/1.18 var(--display); margin: 0; }
-[dir="rtl"] .verdict p { line-height: 1.5; }
-.simulation { margin: 2rem 0 0; font-size: .88rem; font-weight: 600; border-top: 3px solid var(--night); padding-top: .8rem; }
-
-/* The line that is always on screen. */
-.concept-line { position: fixed; z-index: 9; bottom: 0; inset-inline: 0; margin: 0; text-align: center; background: var(--night); color: var(--amber); border-top: 2px solid var(--paper); font-weight: 600; font-size: .84rem; padding: .4rem .8rem; }
+.simulation { margin: 1.4rem 0 0; }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Real things snap into register. */
+  /* Real things snap into place. Fake things never do: the two halves rush together and miss. */
   .lens-box .arrive[data-state="green"] .mark { animation: lock .7s var(--lock) backwards; }
-  /* Fake things never do: the two halves rush together and miss. */
   .lens-box .arrive[data-state="red"] .half.a { animation: miss-a 1s var(--lock) backwards; }
   .lens-box .arrive[data-state="red"] .half.b { animation: miss-b 1s var(--lock) backwards; }
   .lens-box .arrive { animation: press .3s var(--press) backwards; }
   .screen .slipped { animation: wander-phone 4s ease-in-out infinite; }
-  .screen[data-phase="ringing"] .phone-ring, .screen[data-phase="ringing"] .status { animation: blink 1s steps(2) infinite; }
-  .log li { animation: rise .4s var(--lock) backwards; }
-  .verdict:not([hidden]) p { animation: register .85s var(--lock) backwards; }
-  .hub-said { animation: press .3s var(--press) backwards; }
-  .demo-only { animation: press .3s var(--press) backwards; }
+  .screen[data-phase="ringing"] .status { animation: blink 1s steps(2) infinite; }
+  .said-text::after { animation: blink 1s steps(2) infinite; }
+  .path [data-kind="busy"] .path-mark { animation: pulse 1.1s ease-in-out infinite; }
+  .path li:not([data-kind="idle"], [data-kind="busy"]) .path-mark { animation: press .3s var(--press) backwards; }
+  .path li:not([data-kind="idle"]) p { animation: rise .4s var(--lock) backwards; }
+  .verdict:not([hidden]) { animation: rise .45s var(--lock) .15s backwards; }
+  .hub-said, .demo-only { animation: press .3s var(--press) backwards; }
   #x-held.swept { animation: swept .7s ease-in forwards; }
   [dir="rtl"] #x-held.swept { animation-name: swept-rtl; }
-  .said-text::after { animation: blink 1s steps(2) infinite; }
   .exchange-map .wire.live { animation: appear .3s; }
   #n-hub.refuse { animation: shake .4s; }
 }
-@keyframes wander-phone { 0%, 100% { text-shadow: .075em .05em 0 var(--red); } 50% { text-shadow: .12em .02em 0 var(--red); } }
+@keyframes pulse { 50% { scale: .86; } }
+@keyframes wander-phone { 0%, 100% { text-shadow: .06em .04em 0 var(--red); } 50% { text-shadow: .09em .02em 0 var(--red); } }
 @keyframes blink { 50% { opacity: .25; } }
 @keyframes swept { to { translate: 70px 50px; rotate: 70deg; opacity: 0; } }
 @keyframes swept-rtl { to { translate: -70px 50px; rotate: -70deg; opacity: 0; } }

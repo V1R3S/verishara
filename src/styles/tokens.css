@@ -12,7 +12,16 @@
   --body: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, sans-serif;
 
   /* The slip: how far a fake's ink layers sit apart. One number, used everywhere. */
-  --slip: 0.09em;
+  --slip: 0.05em;
+
+  /* The menu bar is the one place that may use tints: night and paper mixed, never a new colour. */
+  --bar: color-mix(in srgb, var(--night) 88%, transparent);
+  --bar-line: color-mix(in srgb, var(--paper) 28%, var(--night));
+  --bar-hover: color-mix(in srgb, var(--paper) 16%, var(--night));
+
+  /* One width for the menu bar, the cover and every page. */
+  --wide: 82rem;
+  --side: clamp(1.1rem, 4vw, 4rem);
 
   /* How a pressed stamp or a locking plate moves: fast in, hard stop. */
   --press: cubic-bezier(.6, 0, .9, .5);

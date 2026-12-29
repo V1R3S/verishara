@@ -1,7 +1,7 @@
 // The service worker: after the first visit, the demo works with no connection.
 // It keeps a copy of the site's own files, and never asks any other server for anything.
 // The build fills in the list of files and a version.
-const VERSION = "verishara-/*VERSION*/";
+const VERSION = "scam-ishara-/*VERSION*/";
 const FILES = /*FILES*/;
 
 self.addEventListener("install", (event) => {

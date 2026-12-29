@@ -61,7 +61,9 @@ export const stories = {
     s.phone.ring(s.words.phone.police, NUM.police);
     s.log("ring", { name: s.words.phone.police, number: NUM.police });
     s.exchange.wire("call", "");
-    await s.wait(800);
+    await s.wait(600);
+    s.path(1, "good");
+    await s.wait(500);
     s.log("dial");
     s.exchange.wire("dial", "live");
     await s.wait(600);
@@ -78,7 +80,8 @@ export const stories = {
     s.exchange.held(true);
     s.exchange.wire("event", "live");
     s.log("hubOk", {}, "good");
-    await s.wait(500);
+    s.path(2, "good");
+    await s.wait(900);
     s.log("told");
     s.exchange.wire("tell", "live");
     await s.exchange.send("tell", "sealed");
@@ -115,10 +118,13 @@ export const stories = {
     s.phone.ring(s.words.phone.police, NUM.police);
     s.log("ring", { name: s.words.phone.police, number: NUM.police });
     s.exchange.wire("call", "bad");
-    await s.wait(1100);
+    await s.wait(600);
+    s.path(1, "bad");
+    await s.wait(900);
     await ask(s);
     s.log("noEvent");
-    await s.wait(300);
+    s.path(2, "bad");
+    await s.wait(900);
     s.phone.lens(look(world, NUM.police));
     s.phone.answer();
     s.log("red", {}, "bad");
@@ -134,9 +140,13 @@ export const stories = {
     s.phone.ring(s.words.phone.unknown, NUM.stranger);
     s.log("ring", { name: s.words.phone.unknown, number: NUM.stranger });
     s.exchange.wire("call", "");
-    await s.wait(1100);
+    await s.wait(600);
+    s.path(1, "plain");
+    await s.wait(900);
     await ask(s);
     s.log("noEvent");
+    s.path(2, "plain");
+    await s.wait(900);
     s.phone.lens(look(world, NUM.stranger));
     s.phone.answer();
     s.log("unlit");
@@ -153,7 +163,10 @@ export const stories = {
     s.phone.ring(s.words.phone.ahmedClaim, NUM.ahmed);
     s.log("ring", { name: s.words.phone.unknown, number: NUM.ahmed });
     s.exchange.wire("call", "");
-    await s.wait(900);
+    await s.wait(600);
+    s.path(1, "plain");
+    await s.wait(700);
+    s.path(2, "busy", s.words.path.call4wait);
     s.phone.lens(look(world, NUM.ahmed));
     s.phone.answer();
     s.log("unlit");
@@ -179,6 +192,7 @@ export const stories = {
         const result = await P.verifyProof(proof, challenge, world.registry, Date.now());
         s.exchange.hubLens(result.ok ? "green" : "unlit");
         s.log(result.ok ? "proofOk" : "refused", { reason: s.words.reasons[result.reason] ?? result.reason }, result.ok ? "good" : "bad");
+        s.path(2, result.ok ? "good" : "bad", result.ok ? undefined : s.words.reasons[result.reason] ?? result.reason);
         s.exchange.wire("tell", result.ok ? "live" : "");
         await s.exchange.send("tell", "amber");
         s.phone.lens(look(world, NUM.ahmed, result.ok ? "proven" : "failed"));
@@ -196,6 +210,7 @@ export const stories = {
   // Change one letter in the event after it was signed. The seal fails.
   async tamper(s, world, again) {
     s.exchange.caller("scammer", { fake: true });
+    s.path(1, "bad");
     s.log("realFirst");
     // A true event, signed by the police system, for a call to somebody else.
     const real = await policeEvent(world, "call.started", { calledNumber: NUM.neighbour });
@@ -216,6 +231,7 @@ export const stories = {
     const old = await policeEvent(world, "call.started", { now: earlier });
     world.hub = (await P.hubDecision(world.hub, old, earlier + 400)).hub;
     world.hub = (await P.hubDecision(world.hub, await policeEvent(world, "call.ended", { now: earlier + 9_000 }), earlier + 9_400)).hub;
+    s.path(1, "bad");
     s.log("captured");
     s.showEvent(old);
     await s.wait(1300);
@@ -227,6 +243,7 @@ export const stories = {
     s.exchange.refuse();
     s.showEvent(old, { decision: now });
     s.log("refused", { reason: s.words.reasons[now.reason] }, "bad");
+    s.path(2, "bad");
     await s.wait(900);
     s.log("replayLater");
     await s.exchange.send("forge", "sealed");
@@ -242,6 +259,7 @@ export const stories = {
     s.exchange.caller("scammer", { fake: true });
     const authority = "ministry-of-nothing";
     const forged = await P.signEvent(P.createEvent({ type: "call.started", authority, callerLine: NUM.police, calledNumber: NUM.citizen, now: Date.now() }), world.rogue.privateKey);
+    s.path(1, "bad");
     s.log("rogueSigned", { authority }, "bad");
     s.showEvent(forged, { changed: "authority" });
     await s.wait(1000);
@@ -254,6 +272,7 @@ export const stories = {
     s.exchange.caller("officer");
     s.exchange.offline(true);
     s.exchange.hubLens("amber");
+    s.path(1, "plain");
     s.log("hubDown", {}, "bad");
     await s.wait(900);
     s.phone.ring(s.words.phone.police, NUM.police);
@@ -265,6 +284,8 @@ export const stories = {
     s.exchange.wire("event", "");
     await s.exchange.send("event", "sealed", { until: 0.62 });
     s.log("undelivered");
+    s.path(2, "amber");
+    await s.wait(700);
     s.phone.lens(look(world, NUM.police));
     s.phone.answer();
     s.log("cannot");
@@ -277,6 +298,7 @@ export const stories = {
   async personal(s, world, again) {
     s.exchange.caller("personal");
     s.exchange.off("system");
+    s.path(1, "plain");
     s.log("personalDial");
     s.phone.ring(s.words.phone.unknown, NUM.personal);
     s.log("ring", { name: s.words.phone.unknown, number: NUM.personal });
@@ -284,6 +306,8 @@ export const stories = {
     await s.wait(1100);
     await ask(s);
     s.log("noEvent");
+    s.path(2, "plain");
+    await s.wait(900);
     s.phone.lens(look(world, NUM.personal));
     s.phone.answer();
     s.log("unlit");
@@ -302,6 +326,7 @@ async function forgedCall(s, world, event, capsule, again, verdict, changed) {
   s.showEvent(event, { changed, decision });
   if (decision.accepted) { s.exchange.hubLens("green"); s.exchange.held(true); } else { s.exchange.refuse(); }
   s.log("refused", { reason: s.words.reasons[decision.reason] }, "bad");
+  s.path(2, "bad");
   await s.wait(900);
   await spoofedRing(s, world, again, verdict);
 }

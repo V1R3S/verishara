@@ -13,6 +13,7 @@ export function createStage(words) {
     status: $(".status"), lens: $(".lens-box"), stateName: $(".state-name"), name: $(".caller-name"), number: $(".caller-number"),
     line: $(".state-line"), caption: $(".said-text"), main: $(".act.main"), second: $(".act.second"), demoOnly: $(".demo-only"),
     announcer: $(".announcer"), log: $(".log"), eventBox: $(".event-box"), verdict: $(".verdict"), map: $(".exchange-map"),
+    path: [...document.querySelectorAll(".path li")],
     capsule: $("#x-capsule"), held: $("#x-held"), offline: $("#x-offline"), confirm: $("#n-confirm"), hub: $("#n-hub"),
   };
   // Phone numbers stay left-to-right inside Arabic sentences: they are wrapped in invisible direction marks.
@@ -27,8 +28,10 @@ export function createStage(words) {
     return new Promise((resolve, reject) => setTimeout(() => (mine === run ? resolve() : reject(STOP)), calm.matches ? Math.min(ms, 60) : ms));
   }
 
-  function begin() {
+  let story = ""; // which story is playing: its name in the content files
+  function begin(key) {
     run++;
+    story = key;
     screen.dataset.state = "unlit";
     screen.dataset.phase = "idle";
     el.status.textContent = t.phone.incoming;
@@ -40,6 +43,8 @@ export function createStage(words) {
     el.log.textContent = "";
     el.eventBox.innerHTML = `<p class="no-event" lang="${words.lang}" dir="${words.dir}">${t.exchange.noEvent}</p>`;
     el.verdict.hidden = true;
+    for (const row of el.path) { row.dataset.kind = "idle"; row.querySelector("p").textContent = ""; }
+    el.path[0].dataset.kind = "busy";
     el.map.dataset.lens = "unlit";
     for (const wire of el.map.querySelectorAll(".wire")) wire.setAttribute("class", "wire idle");
     for (const node of el.map.querySelectorAll(".node")) node.classList.remove("off", "fake", "refuse");
@@ -106,7 +111,6 @@ export function createStage(words) {
     line.textContent = fill(t.log[key], vars);
     if (kind) line.className = kind;
     el.log.append(line);
-    line.scrollIntoView?.({ block: "nearest", behavior: "auto" });
   }
   /** Print an event exactly as it was sent. `changed` names a field that was altered after signing. */
   function showEvent(event, { changed = null, decision = null } = {}) {
@@ -114,10 +118,26 @@ export function createStage(words) {
     const rows = Object.entries(event).map(([key, value], i, all) =>
       `<span class="k">"${key}":</span><span class="v${key === "signature" ? " sig" : ""}${key === changed ? " changed" : ""}">"${short(value)}"${i < all.length - 1 ? "," : ""}</span>`).join("");
     el.eventBox.innerHTML = `<div class="ticket-body"><span class="brace">{</span>${rows}<span class="brace">}</span></div>` +
-      (decision ? `<p class="hub-said ${decision.accepted ? "accepted" : "refused"}" lang="${words.lang}" dir="${words.dir}">${t.exchange.hub}: ${decision.accepted ? t.exchange.accepted : t.exchange.refused + " — " + t.reasons[decision.reason]}</p>` : "");
+      (decision ? `<p class="hub-said ${decision.accepted ? "accepted" : "refused"}" lang="${words.lang}" dir="${words.dir}">${t.exchange.hub}: ${decision.accepted ? t.exchange.accepted : t.exchange.refused + ". " + t.reasons[decision.reason]}</p>` : "");
   }
+  /**
+   * One of the three plain sentences beside the phone: 1 the caller, 2 the hub, 3 your phone.
+   * kind: plain | good | bad | amber | busy. The next row then waits its turn.
+   */
+  function path(n, kind, text = t.path[story][n - 1]) {
+    const row = el.path[n - 1];
+    row.dataset.kind = kind;
+    row.querySelector("p").textContent = text;
+    if (kind !== "busy" && el.path[n]?.dataset.kind === "idle") el.path[n].dataset.kind = "busy";
+  }
+  /** The end of a story: the last sentence, then the answer in its colour, why, and what to do. */
   function verdict(key) {
-    el.verdict.querySelector("p").textContent = t.verdicts[key];
+    const state = screen.dataset.state;
+    path(3, { green: "good", red: "bad", amber: "amber", unlit: "plain" }[state]);
+    el.verdict.dataset.state = state;
+    el.verdict.querySelector(".verdict-title").textContent = t.results[state];
+    el.verdict.querySelector(".verdict-why").textContent = t.verdicts[key];
+    el.verdict.querySelector(".verdict-do span").textContent = t.todo[state];
     el.verdict.hidden = false;
   }
 
@@ -169,5 +189,5 @@ export function createStage(words) {
     },
   };
 
-  return { begin, halt, wait, phone, log, showEvent, verdict, exchange, words: t };
+  return { begin, halt, wait, phone, log, path, showEvent, verdict, exchange, words: t };
 }
