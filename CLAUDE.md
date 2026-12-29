@@ -1,8 +1,8 @@
-# Verishara
+# Scam-Ishara
 
 Khaled Alkhawaldeh's entry for Dubai Police's DeepfakeX Challenge (student, Digital Identity Protection track).
 A signal on the phone's call screen that shows whether a call is **proven**. It never judges the voice.
-Slogan: **No signal, no police.** Arabic name: **فيري إشارة**. Arabic slogan: **لا إشارة؟ ليست الشرطة.**
+Slogan: **No signal, no police.** Arabic name: **سكام إشارة**. Arabic slogan: **لا إشارة؟ ليست الشرطة.**
 
 Judges open this repo and the site. Write for them, and for Khaled, who must be able to read and explain every file.
 
@@ -23,13 +23,15 @@ Judges open this repo and the site. Write for them, and for Khaled, who must be 
 
 A 1960s public-safety poster, screen-printed in five flat inks, set in an old Gulf town.
 **The one rule: real things are printed in perfect register, fakes have slipped ink layers.**
+**Readable comes first.** Khaled asked for big text, short sentences and no print-shop words (sheet, plate, seal, loupe) on the site.
 In motion: real things snap into register, fake things never do.
 
 ### The five inks (`src/styles/tokens.css`, and nowhere else)
 
 `--night #10243A` · `--paper #F3E7CF` · `--green #12A66A` · `--red #E2432A` · `--amber #F4A81D`
 
-No other colour, no opacity tints, no hex codes outside `tokens.css` (the build reads the file for SVG exports).
+No other colour, no hex codes outside `tokens.css` (the build reads the file for SVG exports).
+Tints (`--bar`, `--bar-line`, `--bar-hover`) exist for the menu bar and thin lines only.
 
 Contrast (`npm run contrast` prints the table). Allowed text pairs:
 - Body text: night on paper, night on green, night on amber, paper on night, green on night, amber on night.
@@ -46,17 +48,29 @@ Our inks are close to the UAE flag's colours. **Never let red, green, light and 
 
 ### Look
 
-Flat ink, visible paper grain, hard edges, big type, dense art. Pages are laid out like printed sheets:
-registration marks in the corners, ink dots in the margin, captions like a print shop's notes ("Plate 5.").
+Flat ink, hard edges, big type. **No grain or specks behind words**: they look like dots and accents, above all in Arabic. Grain lives inside the pictures.
+The page grows with the screen (`html { font-size }` in `base.css`), and the menu bar, the cover and every sheet share one width (`--wide`).
+Words never lie on top of a picture. A big picture stands beside its words and is never bigger than them in importance.
+**One language per picture and per headline.** Where a README picture has words, show the English one and then the Arabic one.
 
-Do not use: gradients, glows, glass panels, drop shadows (a hard shadow is a slipped layer, and only fakes slip),
-rounded cards in a grid with an icon on each, emoji headings, stock icons, a wall of badges,
+Do not use: gradients, glows, rounded cards in a grid with an icon on each, emoji headings, stock icons, a wall of badges,
 or words like revolutionary, seamless and cutting-edge.
+
+### Menu bar (asked for by Khaled, from a video on nav bars)
+
+Floating, rounded, slightly see-through with a blur. One accent (amber button). No duplicate links: the logo is Home.
+The current page is underlined. A highlight glides between links in under a fifth of a second, ease-out. "How it works" opens one
+big menu with two short lists and one featured card; it slides down a few pixels as it fades in. The button shrinks 3% when pressed.
+Under 62rem everything folds behind one button. Glass and a soft shadow are allowed here and nowhere else.
+
+### The demo page
+
+Read from the top: 1. pick a caller, 2. the phone, and beside it three plain sentences (the caller, the hub, your phone), the answer
+in its colour, and what to do. Everything technical is folded under "Under the hood".
 
 ### Motion (`src/styles/motion.css`)
 
-Each part moves the way its material would in a print shop: ink layers slide into register, plates are pulled
-with a squeegee, stamps are pressed. Only starting poses are written there, so pages end exactly as drawn.
+Ink layers slide into place, pictures are drawn across, stamps are pressed. Only starting poses are written there, so pages end exactly as drawn.
 Everything sits inside `prefers-reduced-motion: no-preference`: with reduced motion, nothing slides and everything
 is already in register. Fakes (`.slipped`, `.is-fake`, the red signal) never settle.
 
@@ -66,18 +80,18 @@ is already in register. Fakes (`.slipped`, `.is-fake`, the red signal) never set
 - **Never redraw, recolour or distort them. Never invent replacement illustrations.** Resizing and cropping only.
 - A missing picture becomes a flat night block with its file name (the build does this), and is listed in `art/manifest.json`.
 - Every picture has a real alt text in both languages (`alt` in `src/content/en.mjs` and `ar.mjs`).
-- Hand-written SVG only for: the logo and four signals (`src/svg/signal.js`) and the hub diagram (`src/svg/hub-diagram.js`).
+- Hand-written SVG only for: the logo and four signals (`src/svg/signal.js`), the two diagrams (`hub-diagram.js`, with a tall version for phones, and `exchange.js`), and the small menu icons (`src/layout.mjs`).
 
 ## Rules that must never be broken
 
 - No Dubai Police logo, UAE Pass logo, flag, emblem, uniform or official-looking seal. Names in plain text only.
-- "Student concept. Not an official service." is in the footer of every page, always visible in the demo, and at the top of the README.
+- "Student concept. Not an official service." is one plain line in the footer of every page and in the README's credits. No box, and not at the top (Khaled asked for this).
 - No invented statistics, quotes, partners or awards. Every outside fact needs a link, next to the sentence.
 - No tracking, no cookies, no forms. No outside requests at all.
 - No recorded, generated or cloned voice anywhere. Captions are typed text.
 - Pressing "Hang up and call 901" never dials anything. All phone numbers are obviously fake.
 - Never store a private key in the repo. Demo keys are created in the browser each time.
-- Do not push or publish without asking Khaled. The repo is private until he says so.
+- Do not push or publish without asking Khaled. The repo is public, and a push to `main` deploys the site.
 
 ## How it is built
 
@@ -89,19 +103,18 @@ src/content/         every word: en.mjs and ar.mjs, same keys in the same order
 src/pages/           one function per page that returns its HTML
 src/layout.mjs       <head>, header, footer
 src/styles/          tokens, fonts, base, sheet, pages, motion (joined into one site.css), demo.css
-src/js/              site.js (menu ink bar, arrivals), loupe.js (home), demo scripts
+src/js/              site.js (menu, arrivals), demo scripts
 src/svg/             signal.js, hub-diagram.js: used by the build and by the browser
 src/protocol/        the demo's logic: pure modules, no page code, tested with node --test
-src/data/            copy-position.json: where the Copy hides on the cover
 scripts/             images, contrast, serve, shots, check-links
 docs/protocol.md     the event format, the checks, the decision table, open questions
 art/                 exported pictures, SVGs, screenshots. Not free to reuse (art/README.md)
 ```
 
-Commands: `npm run build` · `npm run serve` (http://localhost:4173/verishara/) · `npm test` · `npm run images` ·
+Commands: `npm run build` · `npm run serve` (http://localhost:4173/scam-ishara/) · `npm test` · `npm run images` ·
 `npm run contrast` · `npm run check` (links and images) · `npm run shots` (screenshots at 360, 768, 1440 in both languages).
 
-All links inside the site are relative, because it is served under `/verishara/` on GitHub Pages.
+All links inside the site are relative, because it is served under `/scam-ishara/` on GitHub Pages.
 
 ## When you change something
 

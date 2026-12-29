@@ -1,11 +1,10 @@
-# The Verishara protocol
+# The Scam-Ishara protocol
 
-> **Student concept. Not an official service.**
 > **This is a simulation that runs inside one browser. It is not a secure product.**
 > The "police system", the "hub", the "phone" and "UAE Pass" on this page are all small JavaScript modules
 > in [`src/protocol`](../src/protocol). They show how the idea would decide. They do not prove it is safe to deploy.
 
-Verishara never judges a voice. It answers one question: **did an approved authority really start this call?**
+Scam-Ishara never judges a voice. It answers one question: **did an approved authority really start this call?**
 
 - [The event](#the-event)
 - [The checks, in order](#the-checks-in-order)
@@ -49,7 +48,7 @@ All phone numbers in this project are made up.
 **What exactly is signed.** The seven fields are put in a list, in the order of the table, and written as JSON:
 `["0b0f…","call.started","dubai-police","+971 4 000 0901","+971 50 000 0000","2027-…07.000Z","2027-…07.000Z"]`.
 The bytes of that text (UTF-8) are signed. A list in a fixed order is used, not an object, so that both sides
-always build the same bytes. Changing one letter of any field breaks the signature
+always build the same bytes. Changing one character of any field breaks the signature
 ([test: "changing any single signed field breaks the seal"](../test/protocol.test.js)).
 
 Signing uses the browser's Web Crypto API (`crypto.subtle`). The demo creates a fresh key pair every time the page
@@ -131,7 +130,7 @@ Each switch in the demo changes what is really sent through the functions above.
 
 | Attack | What happens | What stopped it |
 |---|---|---|
-| Change one letter of the event after it was signed | `bad-signature`. The lens does not turn green; the call shows red, because a police number is ringing with no accepted event. | The signature covers every field. |
+| Change one digit of the event after it was signed | `bad-signature`. The lens does not turn green; the call shows red, because a police number is ringing with no accepted event. | The signature covers every field. |
 | Send an old event again | `replayed` if its id was already used, or `expired` if it is too old. | The hub remembers used ids until they expire. |
 | Send an event from an authority that is not approved | `unknown-authority`. | Only public keys on the approved list are believed. |
 | Take the hub offline | Amber: "Cannot check right now." Never red, never green. | The first rule of `phoneState`. |

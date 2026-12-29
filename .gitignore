@@ -4,5 +4,7 @@ node_modules/
 dist/
 shots/
 MORNING-NOTES.md
+# Khaled's own drafts: prompts for pictures and slides, and the submission answers.
+prompts/
 .DS_Store
 Thumbs.db
