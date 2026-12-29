@@ -1,0 +1,197 @@
+{
+  "00-style-sheet": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "01-cover": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "02-two-callers": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "03-signal": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "04-four-calls": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "05-exchange": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "06-three-stops": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "07-morning": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1672
+    ]
+  },
+  "08-long-wire": {
+    "width": 2172,
+    "height": 724,
+    "widths": [
+      640,
+      1086,
+      1600,
+      2172
+    ]
+  },
+  "stamp-1": {
+    "width": 416,
+    "height": 626,
+    "widths": [
+      208,
+      416
+    ]
+  },
+  "stamp-2": {
+    "width": 416,
+    "height": 626,
+    "widths": [
+      208,
+      416
+    ]
+  },
+  "stamp-3": {
+    "width": 416,
+    "height": 626,
+    "widths": [
+      208,
+      416
+    ]
+  },
+  "stamp-4": {
+    "width": 416,
+    "height": 626,
+    "widths": [
+      208,
+      416
+    ]
+  },
+  "cut-copy": {
+    "width": 280,
+    "height": 251,
+    "widths": [
+      140,
+      280
+    ]
+  },
+  "cut-grandma": {
+    "width": 300,
+    "height": 300,
+    "widths": [
+      150,
+      300
+    ]
+  },
+  "cut-officer": {
+    "width": 458,
+    "height": 480,
+    "widths": [
+      229,
+      458
+    ]
+  },
+  "cut-citizen": {
+    "width": 660,
+    "height": 480,
+    "widths": [
+      330,
+      660
+    ]
+  },
+  "cut-scammer": {
+    "width": 460,
+    "height": 480,
+    "widths": [
+      230,
+      460
+    ]
+  },
+  "cut-cat": {
+    "width": 270,
+    "height": 165,
+    "widths": [
+      135,
+      270
+    ]
+  },
+  "cut-stop-1": {
+    "width": 500,
+    "height": 470,
+    "widths": [
+      250,
+      500
+    ]
+  },
+  "cut-stop-2": {
+    "width": 520,
+    "height": 470,
+    "widths": [
+      260,
+      520
+    ]
+  },
+  "cut-stop-3": {
+    "width": 652,
+    "height": 470,
+    "widths": [
+      326,
+      652
+    ]
+  },
+  "missing": []
+}
