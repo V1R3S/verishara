@@ -1,0 +1,170 @@
+/* The demo: a phone on a printed sheet, the callers on one side, the exchange on the other. */
+.page-demo { padding-bottom: 2.4rem; }
+.page-demo .foot { padding-bottom: 4rem; }
+.demo-sheet { padding-top: clamp(1.6rem, 3vw, 2.6rem); }
+.demo-sheet .slug { margin-bottom: 1.2rem; }
+.demo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(1.2rem, 3vw, 2.2rem); border-bottom: 3px solid var(--night); padding-bottom: 1.2rem; }
+.demo-head h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); margin-bottom: .15em; }
+.demo-head .lede { margin: 0; font-size: 1.1rem; }
+.modes { display: flex; border: 3px solid var(--night); }
+.mode { font: 400 1.25rem/1 var(--display); padding: .7rem 1.1rem .5rem; border: 0; background: var(--paper); color: var(--night); cursor: pointer; }
+.mode + .mode { border-inline-start: 3px solid var(--night); }
+.mode[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+.mode:hover:not([aria-pressed="true"]) { background: var(--amber); }
+
+.bench { display: grid; gap: 1.6rem; grid-template-areas: "pick" "phone" "verdict" "exchange"; }
+.bench > * { min-width: 0; }
+.pick { grid-area: pick; } .phone-wrap { grid-area: phone; } .verdict { grid-area: verdict; } .exchange { grid-area: exchange; }
+@media (min-width: 1100px) {
+  .bench { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.12fr); grid-template-rows: auto 1fr; grid-template-areas: "pick phone exchange" "verdict phone exchange"; gap: 1.4rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
+}
+.pick .h3, .exchange summary .h3 { margin-bottom: .7rem; }
+
+/* ---- The four stamps. On a narrow screen they become one row you can swipe. */
+.stamps { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.pick-stamp { position: relative; display: block; padding: .45rem; border: 3px solid transparent; background: none; color: var(--night); font: inherit; text-align: start; cursor: pointer; }
+.pick-stamp picture, .pick-stamp img { display: block; width: 100%; }
+.pick-stamp:hover { border-color: var(--night); }
+.pick-stamp[aria-pressed="true"] { border-color: var(--night); background: var(--night); color: var(--paper); }
+.pick-n { position: absolute; top: -.5rem; inset-inline-start: -.5rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--amber); color: var(--night); border: 3px solid var(--night); display: grid; place-items: center; font: 400 1.15rem/1 var(--display); padding-top: .12em; z-index: 1; }
+.pick-label { display: block; margin-top: .45rem; line-height: 1.25; }
+.pick-label b { display: block; font: 400 1.25rem/1.15 var(--display); }
+[dir="rtl"] .pick-label b { line-height: 1.4; }
+.pick-label span { font-size: .84rem; }
+@media (max-width: 1099px) {
+  .stamps { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: .6rem; padding: .6rem .6rem .8rem; margin-inline: -.6rem; scrollbar-width: thin; }
+  .pick-stamp { flex: 0 0 8.6rem; scroll-snap-align: start; }
+  .attacks { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+}
+
+/* ---- The five attacks. */
+.attacks { display: grid; gap: .6rem; }
+.attack { position: relative; display: block; text-align: start; font: inherit; color: var(--night); background: var(--paper); border: 3px solid var(--night); padding: .6rem .8rem .55rem 2.2rem; padding-inline: 2.2rem .8rem; cursor: pointer; margin-inline-start: .5rem; }
+.attack .pick-n { top: 50%; translate: 0 -50%; inset-inline-start: -1rem; background: var(--red); }
+.attack .pick-label { margin: 0; }
+.attack:hover { background: var(--amber); }
+.attack[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+.sound { margin-top: 1.2rem; font: inherit; font-size: .85rem; font-weight: 600; background: none; border: 2px solid var(--night); color: var(--night); padding: .35rem .7rem; cursor: pointer; }
+.sound[aria-pressed="true"] { background: var(--night); color: var(--paper); }
+
+/* ---- The phone. Our own call screen: the lens first, then who, then what to do. */
+.phone-wrap { display: grid; justify-items: center; }
+.phone { width: min(308px, 88vw); background: var(--night); border-radius: 36px; padding: 13px; position: relative; }
+.phone-ear { width: 64px; height: 7px; border-radius: 4px; background: var(--paper); margin: 2px auto 9px; }
+.screen { border: 2.5px solid var(--paper); border-radius: 24px; min-height: 566px; color: var(--paper); padding: .8rem .85rem .9rem; display: flex; flex-direction: column; align-items: center; text-align: center; background: var(--night) url("tex/grain-night.svg"); }
+.screen p { margin: 0; }
+.status { font-size: .74rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; margin-bottom: .6rem !important; }
+[dir="rtl"] .status { letter-spacing: 0; font-size: .9rem; }
+.lens-box { width: 132px; height: 132px; }
+.lens-box .signal { width: 100%; height: 100%; }
+.state-name { font: 400 1.75rem/1.1 var(--display); margin-top: .35rem !important; }
+[dir="rtl"] .state-name { line-height: 1.35; }
+.screen[data-state="green"] .state-name { color: var(--green); }
+.screen[data-state="red"] .state-name { color: var(--red); }
+.screen[data-state="amber"] .state-name { color: var(--amber); }
+.caller-name { font: 400 1.55rem/1.15 var(--display); margin-top: .5rem !important; }
+[dir="rtl"] .caller-name { line-height: 1.4; }
+.caller-number { font-weight: 600; font-size: 1rem; letter-spacing: .03em; }
+.state-line { font-weight: 600; font-size: .98rem; line-height: 1.35; min-height: 3.5em; display: grid; place-items: center; margin-top: .55rem !important; padding: .35rem .2rem; border-block: 3px solid var(--paper); width: 100%; }
+.screen[data-state="green"] .state-line { border-color: var(--green); }
+.screen[data-state="red"] .state-line { border-color: var(--red); }
+.screen[data-state="amber"] .state-line { border-color: var(--amber); }
+.said { width: 100%; margin-top: .6rem; background: var(--paper); color: var(--night); text-align: start; padding: .45rem .6rem .5rem; min-height: 6.1rem; flex: 1; }
+.said-who { display: block; font-size: .66rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; }
+[dir="rtl"] .said-who { letter-spacing: 0; font-size: .8rem; }
+.said-text { font-size: .93rem; line-height: 1.35; }
+[dir="rtl"] .said-text { line-height: 1.6; }
+.said-text::after { content: ""; display: inline-block; width: .5em; height: 1em; vertical-align: -.15em; margin-inline-start: 2px; background: var(--night); }
+.screen[data-phase="idle"] .said-text::after, .screen[data-phase="ended"] .said-text::after { display: none; }
+.actions { width: 100%; display: grid; gap: .45rem; margin-top: .6rem; }
+.act { font: 400 1.2rem/1.1 var(--display); padding: .7rem .6rem .5rem; border: 3px solid var(--amber); background: var(--amber); color: var(--night); cursor: pointer; width: 100%; }
+[dir="rtl"] .act { line-height: 1.4; padding-block: .45rem; }
+.act.second { background: none; color: var(--paper); border-color: var(--paper); font-size: 1.05rem; padding-block: .5rem .35rem; }
+.act:hover { background: var(--paper); border-color: var(--paper); color: var(--night); }
+.act:focus-visible, .screen :focus-visible { outline-color: var(--paper); }
+.demo-only { margin-top: .6rem !important; font-weight: 600; font-size: .92rem; border: 2px solid var(--amber); color: var(--amber); padding: .35rem .6rem; width: 100%; }
+/* Only after the lens has turned red are the scammer's name and number printed slipped. Before that they look perfect. */
+.screen .slipped { text-shadow: .075em .05em 0 var(--red); }
+.announcer { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.made-up { font-size: .8rem; margin: .7rem 0 0; }
+
+/* ---- The exchange. */
+.exchange summary { cursor: pointer; list-style-position: inside; }
+.exchange summary .h3 { display: inline; }
+.fold-note { font-size: .9rem; }
+.exchange-map { width: 100%; max-width: 27rem; height: auto; margin: .6rem auto 1rem; border: 3px solid var(--night); background: var(--paper); }
+.exchange-map .display { font-family: var(--display); }
+.exchange-map .body { font-family: var(--body); font-weight: 600; }
+.exchange-map .block { fill: var(--night); }
+.exchange-map .ghost { fill: none; stroke: var(--red); stroke-width: 5; display: none; }
+.exchange-map .fake .ghost { display: block; }
+.exchange-map .house { fill: var(--paper); stroke: var(--night); stroke-width: 6; }
+.exchange-map .tag { fill: var(--paper); stroke: var(--night); stroke-width: 3; }
+.exchange-map .flag { fill: var(--amber); stroke: var(--night); stroke-width: 3; }
+.exchange-map .wire { fill: none; stroke: var(--night); stroke-width: 4; }
+.exchange-map .wire.idle { stroke-dasharray: 2 8; stroke-width: 3; }
+.exchange-map .wire.live { stroke: var(--green); stroke-width: 6; }
+.exchange-map .wire.bad { stroke: var(--red); stroke-width: 5; }
+.exchange-map .node.off .block { fill: var(--paper); stroke: var(--night); stroke-width: 3; stroke-dasharray: 5 5; }
+.exchange-map .node.off text { fill: var(--night); }
+.exchange-map #x-mini { fill: var(--night); stroke: var(--paper); stroke-width: 3.5; }
+.exchange-map[data-lens="green"] #x-mini { fill: var(--green); }
+.exchange-map[data-lens="red"] #x-mini { fill: var(--red); }
+.exchange-map[data-lens="amber"] #x-mini { fill: var(--amber); }
+.exchange-map .pill { fill: var(--paper); stroke: var(--night); stroke-width: 3.5; }
+.exchange-map .seal { fill: var(--green); stroke: var(--night); stroke-width: 2; }
+.exchange-map .cross { stroke: var(--red); stroke-width: 3; display: none; }
+.capsule.broken .pill { stroke: var(--red); } .capsule.broken .seal { display: none; } .capsule.broken .cross { display: block; }
+.capsule.plain .seal { fill: var(--paper); } .capsule.amber .seal { fill: var(--amber); }
+.exchange-map .capsule, #x-held, #x-offline, #n-confirm { display: none; }
+.exchange-map .capsule.on, #x-held.on, #x-offline.on, #n-confirm.on { display: block; }
+#n-confirm.done .tag { fill: var(--green); }
+
+.mini-title { font: 600 .74rem/1.2 var(--body); text-transform: uppercase; letter-spacing: .1em; margin: 1rem 0 .45rem; }
+[dir="rtl"] .mini-title { letter-spacing: 0; font-size: .9rem; }
+.log { counter-reset: step; display: grid; gap: .3rem; font-size: .9rem; min-height: 3rem; }
+.log li { counter-increment: step; display: grid; grid-template-columns: 1.7rem 1fr; align-items: baseline; padding: .28rem 0; border-top: 1.5px solid var(--night); line-height: 1.4; }
+.log li::before { content: counter(step); font: 400 1.05rem/1 var(--display); }
+.log li.bad { font-weight: 600; }
+.log li.bad::before { content: "✕"; font-family: var(--body); font-weight: 600; }
+.log li.good::before { content: "＋"; font-family: var(--body); font-weight: 600; }
+.event-box { position: relative; }
+.event-box .ticket-body { font-size: .74rem; padding: .95rem .8rem; gap: .1rem .7rem; }
+.event-box .ticket-body .k { padding-inline-start: .6rem; }
+.event-box .changed { color: var(--paper); text-shadow: .09em .07em 0 var(--red); text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+.no-event { font-size: .9rem; border: 2px dashed var(--night); padding: .6rem .8rem; margin: 0; }
+.hub-said { display: inline-block; margin-top: .5rem; font-weight: 600; font-size: .9rem; border: 3px solid var(--night); padding: .25rem .7rem; }
+.hub-said.refused { border-color: var(--red); }
+.hub-said.accepted { border-color: var(--green); }
+.verdict { border-top: 3px solid var(--night); }
+.verdict p { font: 400 clamp(1.4rem, 2.1vw, 1.9rem)/1.18 var(--display); margin: 0; }
+[dir="rtl"] .verdict p { line-height: 1.5; }
+.simulation { margin: 2rem 0 0; font-size: .88rem; font-weight: 600; border-top: 3px solid var(--night); padding-top: .8rem; }
+
+/* The line that is always on screen. */
+.concept-line { position: fixed; z-index: 9; bottom: 0; inset-inline: 0; margin: 0; text-align: center; background: var(--night); color: var(--amber); border-top: 2px solid var(--paper); font-weight: 600; font-size: .84rem; padding: .4rem .8rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Real things snap into register. */
+  .lens-box .arrive[data-state="green"] .mark { animation: lock .7s var(--lock) backwards; }
+  /* Fake things never do: the two halves rush together and miss. */
+  .lens-box .arrive[data-state="red"] .half.a { animation: miss-a 1s var(--lock) backwards; }
+  .lens-box .arrive[data-state="red"] .half.b { animation: miss-b 1s var(--lock) backwards; }
+  .lens-box .arrive { animation: press .3s var(--press) backwards; }
+  .screen .slipped { animation: wander-phone 4s ease-in-out infinite; }
+  .screen[data-phase="ringing"] .phone-ring, .screen[data-phase="ringing"] .status { animation: blink 1s steps(2) infinite; }
+  .log li { animation: rise .4s var(--lock) backwards; }
+  .verdict:not([hidden]) p { animation: register .85s var(--lock) backwards; }
+  .hub-said { animation: press .3s var(--press) backwards; }
+  .demo-only { animation: press .3s var(--press) backwards; }
+  #x-held.swept { animation: swept .7s ease-in forwards; }
+  [dir="rtl"] #x-held.swept { animation-name: swept-rtl; }
+  .said-text::after { animation: blink 1s steps(2) infinite; }
+  .exchange-map .wire.live { animation: appear .3s; }
+  #n-hub.refuse { animation: shake .4s; }
+}
+@keyframes wander-phone { 0%, 100% { text-shadow: .075em .05em 0 var(--red); } 50% { text-shadow: .12em .02em 0 var(--red); } }
+@keyframes blink { 50% { opacity: .25; } }
+@keyframes swept { to { translate: 70px 50px; rotate: 70deg; opacity: 0; } }
+@keyframes swept-rtl { to { translate: -70px 50px; rotate: -70deg; opacity: 0; } }
+@keyframes shake { 20% { translate: -5px 0; } 40% { translate: 5px 0; } 60% { translate: -3px 0; } 80% { translate: 3px 0; } }
