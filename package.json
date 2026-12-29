@@ -1,0 +1,22 @@
+{
+  "name": "verishara",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Verishara: a signal on the call screen that shows whether a police call is proven. Student concept.",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "dev": "node build.mjs && node scripts/serve.mjs",
+    "test": "node --test",
+    "images": "node scripts/images.mjs",
+    "contrast": "node scripts/contrast.mjs",
+    "check": "node scripts/check-links.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

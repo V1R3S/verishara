@@ -1,0 +1,8 @@
+# The big original pictures stay on Khaled's computer. Only the exported sizes in /art are committed.
+art-source/
+node_modules/
+dist/
+shots/
+MORNING-NOTES.md
+.DS_Store
+Thumbs.db
