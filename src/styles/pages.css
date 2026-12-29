@@ -95,8 +95,6 @@
 
 /* ---- How it works */
 .plate.diagram > svg { background: var(--paper); width: 100%; height: auto; }
-.hub .capsule { offset-rotate: auto; offset-distance: 52%; }
-.hub .c1 { offset-distance: 38%; } .hub .c2 { offset-distance: 70%; } .hub .c-out { offset-distance: 50%; } .hub .c-sneak { offset-distance: 58%; }
 @media (min-width: 900px) { .diagram-split { grid-template-columns: 4fr 8fr; } }
 
 .life h2 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }

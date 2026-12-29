@@ -36,8 +36,9 @@ export function hubDiagram(words, o = {}) {
     `<g transform="translate(${flip(x) - size / 2} ${y - size / 2})">${signalSvg(state, { ground, inks: o.inks, size })}</g>`;
 
   // A capsule is the signed event on its way: a paper pill with a small seal. It rides its wire.
-  const capsule = (wire, cls, sealed = true) =>
-    `<g class="capsule ${cls}" style="offset-path:path('${wire}')">` +
+  // `at` is where it rests when nothing moves (reduced motion, or a picture of the diagram).
+  const capsule = (wire, cls, at, sealed = true) =>
+    `<g class="capsule ${cls}" style="offset-path:path('${wire}');offset-rotate:auto;offset-distance:${at}%">` +
     `<rect x="-19" y="-10" width="38" height="20" rx="10" fill="${ink.paper}" stroke="${sealed ? ink.night : ink.red}" stroke-width="3.5"/>` +
     (sealed
       ? `<circle r="5.5" fill="${ink.green}" stroke="${ink.night}" stroke-width="2"/>`
@@ -55,7 +56,7 @@ export function hubDiagram(words, o = {}) {
     const mid = s.y + 46;
     const d = path(["M", 262, mid, "C", 330, mid + 26, 340, s.into + 14, 404, s.into]);
     wires += `<path class="wire w${i}" d="${d}" fill="none" stroke="${ink.night}" stroke-width="5"/>`;
-    capsules += capsule(d, `c${i}`);
+    capsules += capsule(d, `c${i}`, [52, 36, 70][i]);
     blocks += rect(14, s.y, 248, 92, `fill="${ink.night}"`) +
       text(138, s.y + 42, s.title, 24, ink.paper) +
       text(138, s.y + 70, s.note, 14, ink.paper, "body") +
@@ -95,6 +96,6 @@ export function hubDiagram(words, o = {}) {
     text(520, 592, words.noEvent, 16, ink.night, "body") +
     text(318, 34, words.signed, 15, ink.night, "body") +
     `<path d="${path(["M", 318, 42, "L", 318, 62])}" stroke="${ink.night}" stroke-width="2"/>` +
-    capsules + capsule(out, "c-out") + capsule(sneak, "c-sneak", false) +
+    capsules + capsule(out, "c-out", 50) + capsule(sneak, "c-sneak", 58, false) +
     `</svg>`;
 }
