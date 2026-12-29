@@ -1,7 +1,5 @@
 # The art is not free to reuse
 
-**Student concept. Not an official service.**
-
 Everything in this folder belongs to Khaled Alkhawaldeh. All rights reserved.
 The MIT licence of this repository covers the code only. It does **not** cover:
 
@@ -9,8 +7,8 @@ The MIT licence of this repository covers the code only. It does **not** cover:
 - the logo and the four signal marks in `logo/` and `signal/`
 - the hub diagram in `diagram/`
 - the screenshots and the film in `screens/`, and the pictures in `readme/`
-- the slides, `Verishara-slides.pdf`
-- the name "Verishara" and "فيري إشارة"
+- the slides, `Scam-Ishara-slides.pdf`
+- the name "Scam-Ishara" and "سكام إشارة"
 
 You may look at them, link to them, and show them when you write or talk about this project.
 Please do not copy them into your own project, change them, sell them, or train a model on them.
